@@ -1,0 +1,2354 @@
+[
+ {
+  "ch": 2,
+  "q": "A seizure of a person occurs when an officer…",
+  "a": [
+   "Uses physical force with intent to restrain, or the person submits to a show of authority",
+   "Asks the person for identification",
+   "Follows the person on foot",
+   "Has probable cause to arrest"
+  ],
+  "c": 0,
+  "why": "Seizure = force applied with intent to restrain, or submission to a show of authority."
+ },
+ {
+  "ch": 2,
+  "q": "Under Proposition 8, California courts may suppress evidence only when…",
+  "a": [
+   "A state statute was violated",
+   "Suppression is required by the federal Constitution",
+   "The officer acted in bad faith",
+   "The defendant is a juvenile"
+  ],
+  "c": 1,
+  "why": "Prop 8 eliminated independent state grounds for exclusion; only federal law controls suppression."
+ },
+ {
+  "ch": 2,
+  "q": "Which person generally has standing to challenge a search?",
+  "a": [
+   "A car passenger challenging a search of the trunk",
+   "An overnight guest challenging a search of the guestroom",
+   "A thief challenging a search of a stolen car",
+   "A visitor briefly at an apartment to bag drugs"
+  ],
+  "c": 1,
+  "why": "Overnight guests have a privacy interest in their guestroom. Passengers, thieves and short commercial visitors usually lack standing."
+ },
+ {
+  "ch": 2,
+  "q": "A records clerk in another county negligently failed to remove a recalled warrant. Evidence found in a search incident to the arrest is…",
+  "a": [
+   "Suppressed, because the warrant was invalid",
+   "Admissible, because negligent record-keeping does not trigger the exclusionary rule",
+   "Admissible only for impeachment",
+   "Suppressed unless the officer re-verified the warrant"
+  ],
+  "c": 1,
+  "why": "Exclusion is reserved for deliberate, reckless, grossly negligent or systemic misconduct."
+ },
+ {
+  "ch": 2,
+  "q": "An officer stops a car for one bad brake light under a genuinely ambiguous statute. The stop is…",
+  "a": [
+   "Unlawful — mistakes of law never justify a stop",
+   "Lawful — an objectively reasonable mistake of law does not violate the Fourth Amendment",
+   "Lawful only if a citation is issued",
+   "Unlawful unless the officer was trained on that statute"
+  ],
+  "c": 1,
+  "why": "A reasonable mistake of law can support reasonable suspicion."
+ },
+ {
+  "ch": 2,
+  "q": "An officer arrests a minor at 5:45 a.m. believing curfew runs until 6 a.m.; it actually ends at 5 a.m. The arrest is…",
+  "a": [
+   "Valid under good faith",
+   "Invalid — an unreasonable mistake of law",
+   "Valid because curfew is a strict-liability offense",
+   "Valid if the minor consents to a search"
+  ],
+  "c": 1,
+  "why": "Unreasonable mistakes of law don't save a seizure."
+ },
+ {
+  "ch": 2,
+  "q": "The key test for whether a contact is a consensual encounter is whether…",
+  "a": [
+   "The officer intended to detain",
+   "A reasonable person would feel free to ignore the officer and go about their business",
+   "The person was a suspect",
+   "The officer was in uniform"
+  ],
+  "c": 1,
+  "why": "Objective reasonable-person test; uniform and badge alone don't create a detention."
+ },
+ {
+  "ch": 2,
+  "q": "Which approach to a parked car is most likely to be only a consensual encounter?",
+  "a": [
+   "Activating red and blue lights behind it",
+   "Blocking its only exit",
+   "Parking behind it and shining a white spotlight",
+   "Two officers standing at both front doors with flashlights inches from the windows"
+  ],
+  "c": 2,
+  "why": "A spotlight alone is not a detention. Emergency lights, blocking, or crowding the doors can be."
+ },
+ {
+  "ch": 2,
+  "q": "\"Come over here. I want to talk to you,\" said with a spotlight to a man walking past closed stores at 1:20 a.m., is…",
+  "a": [
+   "A consensual encounter",
+   "A detention, and unlawful without reasonable suspicion",
+   "An arrest",
+   "Lawful under the community caretaking doctrine"
+  ],
+  "c": 1,
+  "why": "A command plus the circumstances made it a detention; walking past closed stores was not reasonable suspicion."
+ },
+ {
+  "ch": 2,
+  "q": "During a consensual encounter, ordering a person to remove his hands from his pockets for officer safety…",
+  "a": [
+   "Always converts it into an arrest",
+   "Does not necessarily turn it into a detention",
+   "Requires Miranda warnings",
+   "Requires probable cause"
+  ],
+  "c": 1,
+  "why": "Reasonable officer-safety steps don't automatically create a detention, though they may."
+ },
+ {
+  "ch": 2,
+  "q": "A \"knock and talk\" becomes a detention or search when…",
+  "a": [
+   "The officer knocks at a reasonable hour",
+   "The officer identifies himself",
+   "The officer uses persistent loud knocking or demands that the door be opened",
+   "The officer asks for consent to enter"
+  ],
+  "c": 2,
+  "why": "Coercion turns a knock and talk into a seizure."
+ },
+ {
+  "ch": 2,
+  "q": "Reasonable suspicion requires specific facts that…",
+  "a": [
+   "Prove guilt by a preponderance",
+   "Criminal activity may be afoot and this person is connected to it",
+   "The person has a criminal record",
+   "The area is high-crime"
+  ],
+  "c": 1,
+  "why": "Two parts: possible criminal activity, and a link to the person detained."
+ },
+ {
+  "ch": 2,
+  "q": "Presence in a high-crime area at night, standing alone, is…",
+  "a": [
+   "Enough to detain",
+   "Not enough to detain, but a relevant factor",
+   "Irrelevant to reasonable suspicion",
+   "Enough for a patdown"
+  ],
+  "c": 1,
+  "why": "Area and time matter only in combination with other suspicious factors."
+ },
+ {
+  "ch": 2,
+  "q": "Unprovoked headlong flight from police…",
+  "a": [
+   "Always justifies a detention",
+   "Can never be considered",
+   "Is an important factor in the totality of circumstances",
+   "Is a crime by itself"
+  ],
+  "c": 2,
+  "why": "No bright-line rule; flight is a key factor combined with others."
+ },
+ {
+  "ch": 2,
+  "q": "An anonymous caller says a young man at a bus stop in a plaid shirt has a gun. With nothing more, officers may…",
+  "a": [
+   "Detain and frisk him",
+   "Make a consensual contact, but not detain on the tip alone",
+   "Arrest him for carrying a concealed weapon",
+   "Search his backpack"
+  ],
+  "c": 1,
+  "why": "A bare anonymous tip without predictive detail or corroboration doesn't support a stop and frisk."
+ },
+ {
+  "ch": 2,
+  "q": "Why do courts treat 9-1-1 calls as more reliable than truly anonymous tips?",
+  "a": [
+   "They are always from victims",
+   "They are recorded and traceable to the caller and location",
+   "Dispatchers verify each caller",
+   "They are made under oath"
+  ],
+  "c": 1,
+  "why": "Recording and tracing features make callers accountable."
+ },
+ {
+  "ch": 2,
+  "q": "An officer illegally detains a man, learns he is on searchable parole, and searches him. The evidence is…",
+  "a": [
+   "Admissible — parole status attenuates the taint",
+   "Suppressed — a discretionary search condition does not attenuate an illegal stop",
+   "Admissible if the officer acted in good faith",
+   "Admissible only for impeachment"
+  ],
+  "c": 1,
+  "why": "Unlike a mandatory arrest warrant, a search condition doesn't cure an unlawful stop."
+ },
+ {
+  "ch": 2,
+  "q": "A detainee refuses to tell you his name. In California you may…",
+  "a": [
+   "Arrest him under PC 148 for refusing",
+   "Continue reasonable steps to identify him, but not arrest solely for the refusal",
+   "Search his pockets for ID",
+   "Cite him for loitering"
+  ],
+  "c": 1,
+  "why": "California has no stop-and-identify statute; refusal alone isn't a 148."
+ },
+ {
+  "ch": 2,
+  "q": "Handcuffing a detainee…",
+  "a": [
+   "Always converts a detention into an arrest",
+   "Is allowed when reasonably necessary for safety or flight risk",
+   "Is never allowed without probable cause",
+   "Requires a supervisor's approval"
+  ],
+  "c": 1,
+  "why": "Restraints are permitted when justified by specific facts; use them as briefly as possible."
+ },
+ {
+  "ch": 2,
+  "q": "For an in-field showup, the general rule is to…",
+  "a": [
+   "Transport the suspect to the victim",
+   "Bring the victim to the suspect",
+   "Take both to the station",
+   "Use a photo instead"
+  ],
+  "c": 1,
+  "why": "Moving a detainee risks a de facto arrest. Exceptions: PC, consent, immobile victim, or no practical alternative."
+ },
+ {
+  "ch": 2,
+  "q": "A Terry frisk is limited to…",
+  "a": [
+   "A full search for evidence",
+   "Outer clothing, for weapons only, on specific facts suggesting the person is armed",
+   "Any container the person carries",
+   "Pockets, for identification"
+  ],
+  "c": 1,
+  "why": "Weapons only, outer clothing, and articulable facts. \"Standard procedure\" isn't enough."
+ },
+ {
+  "ch": 2,
+  "q": "During a frisk you feel a soft lump, decide it is not a weapon, then squeeze it until it feels like crack. Seizing it is…",
+  "a": [
+   "Lawful under plain feel",
+   "Unlawful — manipulation after ruling out a weapon exceeds the frisk",
+   "Lawful if the suspect is on probation",
+   "Lawful if you later arrest him"
+  ],
+  "c": 1,
+  "why": "Contraband must be immediately apparent while still searching for weapons."
+ },
+ {
+  "ch": 2,
+  "q": "A suspect running from officers (with no force applied) tosses drugs before he is tackled. The drugs are…",
+  "a": [
+   "Suppressed as fruit of the chase",
+   "Abandoned before any seizure and admissible",
+   "Admissible only if the chase was lawful",
+   "Inadmissible without a warrant"
+  ],
+  "c": 1,
+  "why": "With a show of authority, there's no seizure until the person submits or is caught."
+ },
+ {
+  "ch": 2,
+  "q": "Which arrestee may be searched incident to arrest?",
+  "a": [
+   "A cyclist cited and released for running a stop sign",
+   "A teen who admits smoking marijuana (an infraction) and is not arrested",
+   "A driver taken into custody for driving without a license in possession",
+   "Anyone who could have been arrested"
+  ],
+  "c": 2,
+  "why": "A search incident requires an actual custodial arrest, not just a citation."
+ },
+ {
+  "ch": 2,
+  "q": "Searching the digital data on an arrestee's cell phone requires…",
+  "a": [
+   "Nothing beyond the arrest",
+   "A warrant, absent a true exigency",
+   "Consent of the jailer",
+   "Supervisor approval"
+  ],
+  "c": 1,
+  "why": "Phones may be seized and physically inspected, but data requires a warrant."
+ },
+ {
+  "ch": 2,
+  "q": "A misdemeanor warrantless arrest is generally allowed only if committed in your presence. Which is an exception?",
+  "a": [
+   "Petty theft reported by a neighbor",
+   "Domestic battery on a cohabitant",
+   "Vandalism reported by phone",
+   "Trespassing seen on video"
+  ],
+  "c": 1,
+  "why": "Listed exceptions include DV assault/battery, juveniles, DUI under conditions, loaded firearm in public, school battery, and others."
+ },
+ {
+  "ch": 2,
+  "q": "Warrantless arrests for misdemeanors at a residence are restricted to 6 a.m.–10 p.m. unless…",
+  "a": [
+   "The suspect is a juvenile",
+   "The offense occurred in your presence or the arrest is in a public place",
+   "The suspect has a prior record",
+   "It is a weekend"
+  ],
+  "c": 1,
+  "why": "Other exceptions: night-endorsed warrant, already in custody, DV order violation."
+ },
+ {
+  "ch": 2,
+  "q": "Absent consent or exigency, arresting a suspect inside his own home requires…",
+  "a": [
+   "Probable cause only",
+   "An arrest warrant",
+   "A search warrant",
+   "A supervisor's approval"
+  ],
+  "c": 1,
+  "why": "For a third party's home you need a search warrant (or consent/exigency)."
+ },
+ {
+  "ch": 2,
+  "q": "Hot pursuit of a fleeing misdemeanant into a home requires…",
+  "a": [
+   "Nothing beyond the misdemeanor and flight",
+   "An additional exigency such as danger, escape or evidence destruction",
+   "A felony charge first",
+   "A warrant in every case"
+  ],
+  "c": 1,
+  "why": "Misdemeanor + flight + an additional exigency."
+ },
+ {
+  "ch": 2,
+  "q": "A PC determination for a warrantless adult arrest must occur within…",
+  "a": [
+   "48 hours, excluding weekends and holidays",
+   "48 hours, with no weekend or holiday exception",
+   "72 hours",
+   "Before the next court day"
+  ],
+  "c": 1,
+  "why": "Arraignment excludes weekends/holidays, but the PC determination does not. Juveniles: 72 hours."
+ },
+ {
+  "ch": 2,
+  "q": "Warrantless blood draws in DUI cases are allowed when…",
+  "a": [
+   "Always, because alcohol dissipates",
+   "A case-by-case exigency exists, the person consents under implied consent, or has a known search condition",
+   "The driver refuses a breath test",
+   "The officer is certified as a phlebotomist"
+  ],
+  "c": 1,
+  "why": "Dissipation alone is no longer an automatic exigency."
+ },
+ {
+  "ch": 2,
+  "q": "Arrestee's DNA buccal swab is required for…",
+  "a": [
+   "Every misdemeanor arrest",
+   "Every adult arrested for or charged with a felony",
+   "Only convicted sex offenders",
+   "Only juveniles"
+  ],
+  "c": 1,
+  "why": "Collected without a warrant; reasonable force allowed."
+ },
+ {
+  "ch": 3,
+  "q": "To enter an area protected by a reasonable expectation of privacy, you need…",
+  "a": [
+   "Probable cause alone",
+   "A warrant, exigency, valid consent, or known search condition",
+   "A supervisor's approval",
+   "Plain-view observation from outside"
+  ],
+  "c": 1,
+  "why": "No amount of PC, and no plain-view look from outside, excuses an otherwise unlawful entry."
+ },
+ {
+  "ch": 3,
+  "q": "Officers with PC walk into a suspect's open, attached garage to arrest him. The entry is…",
+  "a": [
+   "Lawful because the door was open",
+   "Unlawful — the garage is part of the home",
+   "Lawful under hot pursuit",
+   "Lawful because it's not a living area"
+  ],
+  "c": 1,
+  "why": "An attached garage is as protected as the rest of the home."
+ },
+ {
+  "ch": 3,
+  "q": "Compared with the front yard, a residential back yard generally has…",
+  "a": [
+   "Less privacy",
+   "More privacy, because the public isn't invited there",
+   "The same privacy as open fields",
+   "No privacy if unfenced"
+  ],
+  "c": 1,
+  "why": "Don't enter without a warrant, consent, exigency or search condition."
+ },
+ {
+  "ch": 3,
+  "q": "Looking through a small knothole in a 6-foot fence from an alley is…",
+  "a": [
+   "Not a search",
+   "A search",
+   "Lawful if the officer is on public property",
+   "Allowed with binoculars"
+  ],
+  "c": 1,
+  "why": "Peeking through a small gap is a search; looking over a fence without extraordinary effort is not."
+ },
+ {
+  "ch": 3,
+  "q": "Which factor is NOT one of the curtilage factors?",
+  "a": [
+   "Proximity to the home",
+   "Whether enclosed with the home",
+   "How the area is used",
+   "Whether the officer had probable cause"
+  ],
+  "c": 3,
+  "why": "The four factors: proximity, enclosure, use, and steps taken to block public view."
+ },
+ {
+  "ch": 3,
+  "q": "Officers walk past a locked gate and \"no trespassing\" signs a mile onto rural land to observe a hidden grow. This is…",
+  "a": [
+   "An illegal search",
+   "Lawful — open fields have no Fourth Amendment protection",
+   "Lawful only with a warrant",
+   "Lawful only during daylight"
+  ],
+  "c": 1,
+  "why": "Trespass on open fields is irrelevant to the Fourth Amendment."
+ },
+ {
+  "ch": 3,
+  "q": "Warrantless use of a thermal imager on a home is…",
+  "a": [
+   "Not a search",
+   "A search that requires a warrant",
+   "Allowed if the device is commercially available",
+   "Allowed for marijuana investigations"
+  ],
+  "c": 1,
+  "why": "Night-vision amplification of light is not a search; thermal imaging of a home is."
+ },
+ {
+  "ch": 3,
+  "q": "Aerial observation of a back yard from aircraft in navigable airspace is…",
+  "a": [
+   "A search requiring a warrant",
+   "Generally lawful",
+   "Lawful only for marijuana",
+   "Unlawful above curtilage"
+  ],
+  "c": 1,
+  "why": "Naked-eye and moderately enhanced photos are fine; avoid exotic high-tech equipment."
+ },
+ {
+  "ch": 3,
+  "q": "For a plain-view seizure, which is NOT required?",
+  "a": [
+   "Lawful vantage point",
+   "Incriminating character immediately apparent",
+   "Lawful right of access to the item",
+   "Inadvertent discovery"
+  ],
+  "c": 3,
+  "why": "Inadvertence is not required."
+ },
+ {
+  "ch": 3,
+  "q": "Officers lawfully inside after gunfire move stereo equipment slightly to read serial numbers on a hunch it's stolen. That is…",
+  "a": [
+   "Lawful plain view",
+   "An unlawful search, because moving it required probable cause",
+   "Lawful because they were already inside",
+   "Lawful under inventory"
+  ],
+  "c": 1,
+  "why": "Recording numbers visible without moving the item is fine; moving it needs PC."
+ },
+ {
+  "ch": 3,
+  "q": "When you arrest someone inside a home, without any additional suspicion you may sweep…",
+  "a": [
+   "The entire house",
+   "Closets and spaces immediately adjoining the arrest location",
+   "Only the arrestee's bedroom",
+   "Nothing at all"
+  ],
+  "c": 1,
+  "why": "A wider sweep requires reasonable suspicion that a dangerous person is present."
+ },
+ {
+  "ch": 3,
+  "q": "A DV suspect is arrested outside; the victim is already safe. Officers sweep the apartment based on general experience. The sweep is…",
+  "a": [
+   "Lawful",
+   "Unlawful — no specific facts that a dangerous person is inside",
+   "Lawful because DV is dangerous",
+   "Lawful with the victim's consent"
+  ],
+  "c": 1,
+  "why": "Generalized concern isn't reasonable suspicion."
+ },
+ {
+  "ch": 3,
+  "q": "The emergency aid exception requires…",
+  "a": [
+   "Probable cause of a crime",
+   "An objectively reasonable basis to believe someone inside is seriously injured or imminently threatened",
+   "A 9-1-1 call",
+   "The officer's sincere subjective belief"
+  ],
+  "c": 1,
+  "why": "No crime is required, and hindsight doesn't matter. It also applies to animals in danger."
+ },
+ {
+  "ch": 3,
+  "q": "\"Community caretaking\" as a basis to enter a home without an exigency…",
+  "a": [
+   "Is valid",
+   "Has been rejected by the U.S. and California Supreme Courts",
+   "Applies only to welfare checks",
+   "Applies with supervisor approval"
+  ],
+  "c": 1,
+  "why": "It still supports vehicle stops, but not home entries."
+ },
+ {
+  "ch": 3,
+  "q": "Entry to prevent destruction of evidence requires PC, a risk of destruction, and…",
+  "a": [
+   "A felony",
+   "A jailable offense",
+   "A drug offense",
+   "A prior warning"
+  ],
+  "c": 1,
+  "why": "Lawful marijuana possession never justifies entry."
+ },
+ {
+  "ch": 3,
+  "q": "Officers knock and announce \"Police,\" then hear sounds of evidence being destroyed. Forcing entry is…",
+  "a": [
+   "Unlawful — police created the exigency",
+   "Lawful — the exigency wasn't created by an actual or threatened Fourth Amendment violation",
+   "Lawful only with a warrant",
+   "Lawful only for violent crimes"
+  ],
+  "c": 1,
+  "why": "Threatening to break the door down without justification would create an improper exigency."
+ },
+ {
+  "ch": 3,
+  "q": "Is there a general \"murder scene exception\" to the warrant requirement?",
+  "a": [
+   "Yes",
+   "No — after the scene is secured, get a warrant",
+   "Only for officer-involved shootings",
+   "Only within 24 hours"
+  ],
+  "c": 1,
+  "why": "You may search for victims and the killer, then get a warrant."
+ },
+ {
+  "ch": 3,
+  "q": "Knock-notice requires you to knock, identify yourself, state your purpose, and…",
+  "a": [
+   "Wait for a written refusal",
+   "Demand entry and wait a reasonable time",
+   "Have a supervisor present",
+   "Photograph the door"
+  ],
+  "c": 1,
+  "why": "For arrests, you also need reasonable grounds that the suspect is inside."
+ },
+ {
+  "ch": 3,
+  "q": "A generally safe wait time after knock-notice is about…",
+  "a": [
+   "5 seconds",
+   "15 seconds",
+   "1 minute",
+   "5 minutes"
+  ],
+  "c": 2,
+  "why": "It can be shorter when you know someone is inside or drugs could be disposed of quickly."
+ },
+ {
+  "ch": 3,
+  "q": "After proper knock-notice at the front door, entering a closed interior bedroom door generally…",
+  "a": [
+   "Requires a second knock-notice",
+   "Does not require repeating knock-notice",
+   "Requires a new warrant",
+   "Requires the owner's consent"
+  ],
+  "c": 1,
+  "why": "Exceptions: unusually large homes, or a warrant covering only that room."
+ },
+ {
+  "ch": 3,
+  "q": "When an officer serves a search warrant but violates knock-notice, the evidence…",
+  "a": [
+   "Is suppressed",
+   "Is not suppressed, though civil liability may follow",
+   "Is suppressed only if property was damaged",
+   "Requires a new warrant"
+  ],
+  "c": 1,
+  "why": "The warrant independently authorized the seizure."
+ },
+ {
+  "ch": 3,
+  "q": "Which ruse is permitted to gain entry?",
+  "a": [
+   "Claiming to have a warrant you don't have",
+   "Posing as a drug buyer to complete an undercover deal",
+   "Asking to use the phone to look for drugs",
+   "Having the landlord introduce you as a friend"
+  ],
+  "c": 1,
+  "why": "You may misrepresent your identity, but not your authority or purpose."
+ },
+ {
+  "ch": 3,
+  "q": "When should you ask for consent if you also have a search warrant?",
+  "a": [
+   "Never",
+   "After showing the warrant",
+   "Before showing the warrant",
+   "Only if the warrant is defective"
+  ],
+  "c": 2,
+  "why": "If the warrant is later invalidated, consent obtained after showing it falls with it."
+ },
+ {
+  "ch": 3,
+  "q": "Silence in response to a request to search…",
+  "a": [
+   "Is implied consent",
+   "Is not consent",
+   "Is consent if the door is open",
+   "Is consent for a quick look"
+  ],
+  "c": 1,
+  "why": "Consent must be clear. Implied consent comes from conduct like stepping aside or pointing."
+ },
+ {
+  "ch": 3,
+  "q": "Telling a suspect \"I'll get a warrant if you refuse\"…",
+  "a": [
+   "Always invalidates consent",
+   "Is fine if truthful that you will seek one, but not if you claim you already have one or that it's guaranteed",
+   "Is required",
+   "Is allowed only for felonies"
+  ],
+  "c": 1,
+  "why": "Don't misrepresent your authority."
+ },
+ {
+  "ch": 3,
+  "q": "A co-tenant who is present and expressly objects…",
+  "a": [
+   "Is overridden by the other co-tenant's consent",
+   "Overrides the other co-tenant's consent while present",
+   "Can be ignored if the other tenant owns the home",
+   "Has no say"
+  ],
+  "c": 1,
+  "why": "If the objector is lawfully removed (e.g., arrested), the remaining tenant's later consent is valid."
+ },
+ {
+  "ch": 3,
+  "q": "A landlord can consent to a search of a tenant's unit when…",
+  "a": [
+   "The rent is late",
+   "The landlord has a restraining order",
+   "The landlord has regained possession (eviction or abandonment)",
+   "The landlord is present"
+  ],
+  "c": 2,
+  "why": "Otherwise, landlords and motel staff can't consent to a tenant's room."
+ },
+ {
+  "ch": 3,
+  "q": "Consent to look for a person in a house allows you to search…",
+  "a": [
+   "Dresser drawers",
+   "Places a person could hide",
+   "The whole house including containers",
+   "Nothing"
+  ],
+  "c": 1,
+  "why": "Scope is set by what a reasonable person would understand."
+ },
+ {
+  "ch": 3,
+  "q": "Trash bags left at the curb for collection are…",
+  "a": [
+   "Protected under the state Constitution",
+   "Not protected — no reasonable expectation of privacy",
+   "Protected if sealed",
+   "Searchable only with a warrant"
+  ],
+  "c": 1,
+  "why": "Abandoned property loses its privacy."
+ },
+ {
+  "ch": 4,
+  "q": "Before questioning a stopped motorist about the violation, California law requires you to…",
+  "a": [
+   "Read Miranda",
+   "State the reason for the stop (unless an imminent threat requires otherwise)",
+   "Run a warrants check",
+   "Ask for consent to search"
+  ],
+  "c": 1,
+  "why": "You may first ask for ID or ask the driver to turn off the engine; document the reason."
+ },
+ {
+  "ch": 4,
+  "q": "A \"pretext\" stop is lawful if…",
+  "a": [
+   "The officer's true motive was the traffic violation",
+   "There's an objective legal basis and the officer's actions match it",
+   "A supervisor approved it",
+   "It leads to an arrest"
+  ],
+  "c": 1,
+  "why": "Subjective motive is irrelevant. A fabricated basis (ruse) is not lawful."
+ },
+ {
+  "ch": 4,
+  "q": "You may stop a car solely because it displays a temporary operating permit…",
+  "a": [
+   "Yes, since permits are often forged",
+   "No — you need facts suggesting that particular permit is invalid",
+   "Yes, if it's after dark",
+   "Yes, in a high-crime area"
+  ],
+  "c": 1,
+  "why": "No plates and no visible permit is different; that supports a stop."
+ },
+ {
+  "ch": 4,
+  "q": "Expired registration alone shouldn't trigger enforcement until…",
+  "a": [
+   "The day after expiration",
+   "The second month after the month of expiration",
+   "90 days after expiration",
+   "Registration is a year past due"
+  ],
+  "c": 1,
+  "why": "Verify with DMV records before citing."
+ },
+ {
+  "ch": 4,
+  "q": "A traffic stop may last as long as needed to…",
+  "a": [
+   "Investigate any hunch",
+   "Complete its mission: the violation, license, warrants, registration, insurance, and officer safety",
+   "Wait for a K-9 unit",
+   "Obtain consent"
+  ],
+  "c": 1,
+  "why": "Unrelated inquiries are OK only if they don't add time."
+ },
+ {
+  "ch": 4,
+  "q": "A dog sniff after the warning was issued and documents returned, with no new suspicion, is…",
+  "a": [
+   "Lawful",
+   "Unlawful prolongation",
+   "Lawful if under 10 minutes",
+   "Lawful if the dog alerts"
+  ],
+  "c": 1,
+  "why": "Once the mission ends, the driver must be free to go absent consent or new reasonable suspicion."
+ },
+ {
+  "ch": 4,
+  "q": "During any lawful traffic stop you may order…",
+  "a": [
+   "Only the driver out",
+   "The driver and passengers out, without any particular reason",
+   "No one out without suspicion",
+   "Passengers out only if they're on parole"
+  ],
+  "c": 1,
+  "why": "You may also order occupants to stay inside or get back in."
+ },
+ {
+  "ch": 4,
+  "q": "A passenger can challenge evidence found in the car when…",
+  "a": [
+   "Never",
+   "They show a possessory interest, or the evidence is fruit of their own unlawful detention",
+   "They know the driver",
+   "They are the oldest occupant"
+  ],
+  "c": 1,
+  "why": "Passengers are seized during the stop and can challenge it."
+ },
+ {
+  "ch": 4,
+  "q": "If a driver can't produce ID, under current California law you may…",
+  "a": [
+   "Search the car for ID",
+   "Not search the car for ID, but may do a limited search for registration",
+   "Search only the glove box for ID",
+   "Search the trunk"
+  ],
+  "c": 1,
+  "why": "ID searches were disapproved; registration searches survive. You may also enter to read the VIN."
+ },
+ {
+  "ch": 4,
+  "q": "A protective \"car frisk\" of the passenger compartment requires…",
+  "a": [
+   "Probable cause",
+   "Specific facts that the suspect is dangerous and could gain immediate access to a weapon",
+   "Consent",
+   "An arrest"
+  ],
+  "c": 1,
+  "why": "This is not a general evidence search."
+ },
+ {
+  "ch": 4,
+  "q": "With a parolee in the front passenger seat, you may search…",
+  "a": [
+   "Only the parolee's seat",
+   "Areas of the passenger compartment the parolee could reach, including containers",
+   "The entire car including trunk",
+   "Nothing without the driver's consent"
+  ],
+  "c": 1,
+  "why": "Areas the parolee couldn't reach need facts that someone helped hide items."
+ },
+ {
+  "ch": 4,
+  "q": "After an occupant's custodial arrest, a search of the vehicle incident to arrest is allowed if…",
+  "a": [
+   "The arrestee is secured in the patrol car",
+   "The arrestee could reach the compartment, or it's reasonable to believe evidence of the arrest offense is inside",
+   "Any arrest occurred",
+   "The car will be impounded"
+  ],
+  "c": 1,
+  "why": "This is the two-part rule. A simple traffic arrest usually won't satisfy the evidence prong."
+ },
+ {
+  "ch": 4,
+  "q": "Which arrest most clearly supports a search of the car for evidence of the offense?",
+  "a": [
+   "Driving on a suspended license",
+   "DUI",
+   "Outstanding traffic warrant",
+   "Expired registration"
+  ],
+  "c": 1,
+  "why": "It's reasonable to expect containers or drugs in an impaired driver's car."
+ },
+ {
+  "ch": 4,
+  "q": "The automobile exception requires…",
+  "a": [
+   "An arrest",
+   "Probable cause that evidence is in the vehicle",
+   "Exigency beyond mobility",
+   "A warrant if the car is parked"
+  ],
+  "c": 1,
+  "why": "No extra exigency is needed. It applies to felonies, misdemeanors and infractions."
+ },
+ {
+  "ch": 4,
+  "q": "The automobile exception does NOT allow…",
+  "a": [
+   "Searching the trunk",
+   "Searching a passenger's purse",
+   "Entering a home's curtilage to reach a vehicle",
+   "Searching after towing"
+  ],
+  "c": 2,
+  "why": "Its scope stops at the vehicle itself."
+ },
+ {
+  "ch": 4,
+  "q": "Under the automobile exception, you may search the car…",
+  "a": [
+   "Only at the roadside",
+   "At the roadside or later after towing",
+   "Only within one hour",
+   "Only with a supervisor present"
+  ],
+  "c": 1,
+  "why": "There is no contemporaneous requirement."
+ },
+ {
+  "ch": 4,
+  "q": "An open beer in the car gives PC to search for more alcohol. Opening a small compact or snuff case on a hunch about drugs is…",
+  "a": [
+   "Lawful",
+   "Unlawful — the item couldn't hold what you had PC to look for",
+   "Lawful if locked",
+   "Lawful during an inventory"
+  ],
+  "c": 1,
+  "why": "Containers must be capable of holding the object of the search."
+ },
+ {
+  "ch": 4,
+  "q": "Since 2016, the smell of burnt marijuana alone…",
+  "a": [
+   "Gives PC to search the car",
+   "Does not give PC without facts of impaired driving or use while driving",
+   "Gives PC if the driver is over 21",
+   "Gives PC for the trunk only"
+  ],
+  "c": 1,
+  "why": "Adults may possess up to 28.5 g. Under-21 occupants and over-an-ounce indicators change things."
+ },
+ {
+  "ch": 4,
+  "q": "A motor home is covered by the automobile exception when…",
+  "a": [
+   "Parked at a campground",
+   "On the road or parked somewhere not used as a residence",
+   "Connected to utilities",
+   "Never"
+  ],
+  "c": 1,
+  "why": "Not when objectively used as a home."
+ },
+ {
+  "ch": 4,
+  "q": "Asking for consent to search during a traffic stop…",
+  "a": [
+   "Requires reasonable suspicion",
+   "Requires no suspicion but must occur within the stop's normal duration",
+   "Requires Miranda",
+   "Requires a written form"
+  ],
+  "c": 1,
+  "why": "After the stop ends, a written form or a free-to-go advisement helps prove voluntariness."
+ },
+ {
+  "ch": 4,
+  "q": "A \"real quick check\" consent that turns into a 15-minute search and unscrewing a panel…",
+  "a": [
+   "Is within scope",
+   "Exceeds the scope of consent",
+   "Is fine if drugs are found",
+   "Is fine with a K-9"
+  ],
+  "c": 1,
+  "why": "Scope is measured by what a reasonable person would understand."
+ },
+ {
+  "ch": 4,
+  "q": "Searching a car's \"black box,\" telematics or infotainment data requires…",
+  "a": [
+   "Nothing if the car is an instrumentality",
+   "A warrant under CalECPA",
+   "Owner consent only",
+   "A subpoena"
+  ],
+  "c": 1,
+  "why": "Older instrumentality cases no longer control electronic data."
+ },
+ {
+  "ch": 4,
+  "q": "A valid impound requires a statutory basis and…",
+  "a": [
+   "A tow company being available",
+   "A community caretaking need for removal",
+   "An arrest",
+   "Supervisor approval"
+  ],
+  "c": 1,
+  "why": "An investigatory motive invalidates the inventory."
+ },
+ {
+  "ch": 4,
+  "q": "A rental car legally parked at the curb outside the driver's home is impounded after a warrant arrest. The inventory is…",
+  "a": [
+   "Valid",
+   "Invalid — no caretaking need",
+   "Valid because the driver was arrested",
+   "Valid if a policy exists"
+  ],
+  "c": 1,
+  "why": "Legally parked by the residence = no need to remove it."
+ },
+ {
+  "ch": 4,
+  "q": "At a suppression hearing on an inventory, you should be prepared to…",
+  "a": [
+   "Show the inventory found contraband",
+   "Describe your department's standardized impound/inventory policy and show you followed it",
+   "Prove the driver was guilty",
+   "Show a written policy only"
+  ],
+  "c": 1,
+  "why": "The policy needn't be written, but it must exist and be followed."
+ },
+ {
+  "ch": 5,
+  "q": "Routine border searches of people and property entering the country require…",
+  "a": [
+   "Probable cause",
+   "Reasonable suspicion",
+   "No suspicion",
+   "A warrant"
+  ],
+  "c": 2,
+  "why": "This includes closed containers and electronic devices."
+ },
+ {
+  "ch": 5,
+  "q": "Border Patrol roving patrols may stop a vehicle when they have…",
+  "a": [
+   "Nothing",
+   "Reasonable suspicion based on specific facts",
+   "Probable cause",
+   "A tip"
+  ],
+  "c": 1,
+  "why": "Report every fact; innocent factors can add up."
+ },
+ {
+  "ch": 5,
+  "q": "A checkpoint whose primary purpose is finding drugs with sniffing dogs is…",
+  "a": [
+   "Lawful",
+   "Unlawful general crime control",
+   "Lawful if sobriety is also checked",
+   "Lawful at night"
+  ],
+  "c": 1,
+  "why": "Sobriety, license and wildlife checkpoints are fine; the primary purpose controls."
+ },
+ {
+  "ch": 5,
+  "q": "Which is one of the sobriety checkpoint guidelines?",
+  "a": [
+   "Field officers choose the site",
+   "Use a neutral formula, such as every car or every third car",
+   "Detain each driver at least 5 minutes",
+   "No signage, to avoid tipping off drivers"
+  ],
+  "c": 1,
+  "why": "Supervisory decisions, safety, visibility, reasonable location, brief stops and publicity are also part of it."
+ },
+ {
+  "ch": 5,
+  "q": "At a sobriety checkpoint, a driver's only offense is driving unlicensed. You should…",
+  "a": [
+   "Impound the car",
+   "Try to release the car to the registered owner or a licensed driver the owner authorizes",
+   "Tow it to the nearest lot",
+   "Release it to any passenger"
+  ],
+  "c": 1,
+  "why": "Impound only if it can't be released by the end of the checkpoint."
+ },
+ {
+  "ch": 5,
+  "q": "A dog sniff from a public street around a car's exterior is…",
+  "a": [
+   "A search requiring PC",
+   "Not a search",
+   "A search requiring consent",
+   "Allowed only at checkpoints"
+  ],
+  "c": 1,
+  "why": "A sniff on a front porch (curtilage), by contrast, is a search."
+ },
+ {
+  "ch": 5,
+  "q": "A reliable dog's alert gives you…",
+  "a": [
+   "Authority to search anywhere",
+   "Probable cause, but you still need a warrant or an exception to search",
+   "Nothing without a field test",
+   "Authority to arrest"
+  ],
+  "c": 1,
+  "why": "Reliability can be shown by certification or recent proficiency training."
+ },
+ {
+  "ch": 5,
+  "q": "Before conducting a probation search, you must…",
+  "a": [
+   "Contact the probation officer",
+   "Know of the search condition and its scope",
+   "Have reasonable suspicion",
+   "Get a warrant"
+  ],
+  "c": 1,
+  "why": "Discovering the condition after the fact doesn't count."
+ },
+ {
+  "ch": 5,
+  "q": "A probation search may NOT be conducted…",
+  "a": [
+   "Without suspicion",
+   "For harassment or arbitrary reasons, or beyond the condition's scope",
+   "When the probationer isn't home",
+   "In shared areas"
+  ],
+  "c": 1,
+  "why": "There's no \"pretext\" problem under California law."
+ },
+ {
+  "ch": 5,
+  "q": "PRCS offenders are subject to…",
+  "a": [
+   "No search conditions",
+   "The same mandatory search condition as parolees",
+   "Searches only with PO approval",
+   "Searches only for drugs"
+  ],
+  "c": 1,
+  "why": "You can also arrest on PC of any PRCS violation."
+ },
+ {
+  "ch": 5,
+  "q": "Under CalECPA, a probationer's phone may be searched without a warrant if…",
+  "a": [
+   "They have any general search condition",
+   "They are an authorized possessor and have a clear electronic device search condition",
+   "The PO approves",
+   "They're arrested"
+  ],
+  "c": 1,
+  "why": "Parolees and PRCS offenders' devices are searchable without that extra term."
+ },
+ {
+  "ch": 5,
+  "q": "Under PC 4030, a physical body cavity search of a misdemeanor arrestee requires…",
+  "a": [
+   "Supervisor approval",
+   "A search warrant",
+   "Reasonable suspicion",
+   "Consent"
+  ],
+  "c": 1,
+  "why": "Strip and visual cavity searches need either weapons, drugs or violence in the offense, or reasonable suspicion plus written supervisor approval."
+ },
+ {
+  "ch": 5,
+  "q": "Arrestees are entitled to how many completed phone calls on booking?",
+  "a": [
+   "One",
+   "Two",
+   "Three, plus two more for custodial parents to arrange child care",
+   "Unlimited"
+  ],
+  "c": 2,
+  "why": "Calls are due immediately on booking and within 3 hours of arrest."
+ },
+ {
+  "ch": 5,
+  "q": "A person arrested on one or two FTA warrants for parking or traffic infractions must…",
+  "a": [
+   "Be booked immediately",
+   "Get a chance to post bail and not be booked for at least 3 hours",
+   "Be released on citation",
+   "Be held until the next court day"
+  ],
+  "c": 1,
+  "why": "Tell them the bail amount and allow three calls."
+ },
+ {
+  "ch": 5,
+  "q": "A citizen says he recorded his neighbor's phone call about a crime. You should…",
+  "a": [
+   "Listen to the tape",
+   "Not use or listen to it, and debrief him on what he heard",
+   "Ask him to keep recording",
+   "Use it for a warrant"
+  ],
+  "c": 1,
+  "why": "Illegal recordings can't be used for any purpose."
+ },
+ {
+  "ch": 5,
+  "q": "Police may record a confidential conversation when…",
+  "a": [
+   "Any officer wants to",
+   "One party consents and the recording is done by listed law enforcement (or at their direction)",
+   "The suspect is a felon",
+   "A supervisor approves"
+  ],
+  "c": 1,
+  "why": "Wiring an undercover or monitoring an informant's call are examples."
+ },
+ {
+  "ch": 5,
+  "q": "Secretly recording two arrestees talking in the back of a patrol car is…",
+  "a": [
+   "Illegal eavesdropping",
+   "Lawful — people in custody have minimal privacy for unprivileged talk",
+   "Lawful only with Miranda",
+   "Lawful only at the jail"
+  ],
+  "c": 1,
+  "why": "Exception: don't lull people into believing they're speaking privately."
+ },
+ {
+  "ch": 5,
+  "q": "Placing a GPS tracker on a suspect's car is…",
+  "a": [
+   "Not a search",
+   "A search requiring a tracking-device warrant",
+   "Lawful in public places",
+   "Lawful for 7 days"
+  ],
+  "c": 1,
+  "why": "Exceptions include stolen property the owner tagged or consented to track, and parolees (if not arbitrary)."
+ },
+ {
+  "ch": 5,
+  "q": "Private security guards searching a shoplifter…",
+  "a": [
+   "Trigger the exclusionary rule",
+   "Are not government actors, so the Fourth Amendment doesn't apply",
+   "Need probable cause",
+   "Need a warrant"
+  ],
+  "c": 1,
+  "why": "Best practice is to seize only plain-view items and call police."
+ },
+ {
+  "ch": 5,
+  "q": "After a private freight employee opens a package and sees white powder, police may…",
+  "a": [
+   "Exceed what was exposed",
+   "Repeat, but not exceed, what the private party did",
+   "Not touch it without a warrant",
+   "Search the sender's home"
+  ],
+  "c": 1,
+  "why": "A field test that only reveals contraband is not a search."
+ },
+ {
+  "ch": 5,
+  "q": "A citizen's arrest delegated to you: your role is to…",
+  "a": [
+   "Decide who is telling the truth first",
+   "Receive the arrestee, then book, cite, or release under 849(b)",
+   "Refuse if it's a misdemeanor",
+   "Have the citizen restrain the suspect"
+  ],
+  "c": 1,
+  "why": "You're immune from false-arrest liability under the listed conditions."
+ },
+ {
+  "ch": 5,
+  "q": "Domestic mail suspected of containing drugs may be…",
+  "a": [
+   "Opened on reasonable suspicion",
+   "Briefly detained on reasonable suspicion; opened only with a warrant",
+   "Opened by any officer",
+   "Searched by the post office for police"
+  ],
+  "c": 1,
+  "why": "A dog sniff of a parcel is not a search."
+ },
+ {
+  "ch": 5,
+  "q": "Obtaining historical cell-site location information generally requires…",
+  "a": [
+   "A subpoena",
+   "A warrant, unless exigent",
+   "Nothing",
+   "Carrier consent"
+  ],
+  "c": 1,
+  "why": "A single emergency ping during a fresh armed-suspect chase was allowed."
+ },
+ {
+  "ch": 6,
+  "q": "Under Leon, evidence seized under a later-invalidated warrant is admissible unless…",
+  "a": [
+   "The defendant objects",
+   "The magistrate was misled, abandoned neutrality, the affidavit plainly lacked PC, the warrant was facially deficient, or info was stale",
+   "The warrant was served at night",
+   "The defendant was not home"
+  ],
+  "c": 1,
+  "why": "A warrant that omits the items to be seized is facially invalid."
+ },
+ {
+  "ch": 6,
+  "q": "Which is NOT required on the face of a search warrant?",
+  "a": [
+   "Affiants' names",
+   "Statutory grounds",
+   "Description of items to seize",
+   "The informant's real name"
+  ],
+  "c": 3,
+  "why": "Required: names of affiants, grounds, places/persons, items, night-service endorsement if any, magistrate's signature and date."
+ },
+ {
+  "ch": 6,
+  "q": "Victim and witness confidential information (address, DOB, SSN, etc.) in warrant documents should be…",
+  "a": [
+   "Included for completeness",
+   "Left out",
+   "Highlighted",
+   "Placed in the return"
+  ],
+  "c": 1,
+  "why": "PC 964 bars it from court documents."
+ },
+ {
+  "ch": 6,
+  "q": "Probable cause for a search warrant means…",
+  "a": [
+   "A preponderance of evidence",
+   "A fair probability evidence will be found in the particular place",
+   "Proof the owner committed a crime",
+   "Certainty"
+  ],
+  "c": 1,
+  "why": "Hearsay is allowed; training and experience count."
+ },
+ {
+  "ch": 6,
+  "q": "An anticipatory warrant (e.g., tied to a controlled delivery) is valid if…",
+  "a": [
+   "The trigger is printed on the warrant",
+   "Evidence will probably be there when executed and the trigger will probably occur",
+   "The suspect is notified",
+   "It's served within 24 hours"
+  ],
+  "c": 1,
+  "why": "The trigger needn't appear on the warrant's face."
+ },
+ {
+  "ch": 6,
+  "q": "If some affidavit information was illegally obtained, the warrant stands if…",
+  "a": [
+   "The officer acted in good faith",
+   "The remaining facts establish PC and police would have sought the warrant anyway",
+   "The judge signed it",
+   "The defendant was guilty"
+  ],
+  "c": 1,
+  "why": "This is the independent source analysis."
+ },
+ {
+  "ch": 6,
+  "q": "A citizen informant is…",
+  "a": [
+   "Never reliable",
+   "Presumptively reliable if you show the facts (identity known, motive, how contacted)",
+   "Reliable only with a track record",
+   "Reliable only under oath"
+  ],
+  "c": 1,
+  "why": "Calling someone a citizen informant without facts doesn't work."
+ },
+ {
+  "ch": 6,
+  "q": "Labeling a source a \"confidential reliable informant\" without supporting facts…",
+  "a": [
+   "Is sufficient",
+   "Establishes nothing",
+   "Shifts the burden to the defense",
+   "Is sufficient for drugs"
+  ],
+  "c": 1,
+  "why": "Recite at least one prior instance of accurate information."
+ },
+ {
+  "ch": 6,
+  "q": "Corroborating only innocent \"static\" details (who lives at an address, what car they drive)…",
+  "a": [
+   "Is enough",
+   "Generally isn't enough",
+   "Is enough for misdemeanors",
+   "Is enough with two informants"
+  ],
+  "c": 1,
+  "why": "Corroborate something suspicious, or an accurate prediction of future behavior."
+ },
+ {
+  "ch": 6,
+  "q": "When an informant isn't otherwise shown reliable, one underused option is…",
+  "a": [
+   "Use them anyway",
+   "Bring them before the magistrate to swear to their statement",
+   "Have a second officer vouch",
+   "Get a polygraph"
+  ],
+  "c": 1,
+  "why": "Only what's written becomes part of the affidavit."
+ },
+ {
+  "ch": 6,
+  "q": "Staleness depends on…",
+  "a": [
+   "Strictly 30 days",
+   "The facts, whether activity is ongoing, and the type of property",
+   "The judge's preference",
+   "Whether the suspect moved"
+  ],
+  "c": 1,
+  "why": "Small drug amounts go stale fast; guns, records and digital CSAM last longer."
+ },
+ {
+  "ch": 6,
+  "q": "To avoid confusion in an affidavit, state…",
+  "a": [
+   "Only the date of the crime",
+   "When you received info from the informant and, separately, when the informant obtained it",
+   "Only the date you wrote it",
+   "No dates"
+  ],
+  "c": 1,
+  "why": "Two separate sentences."
+ },
+ {
+  "ch": 6,
+  "q": "Rule of thumb for describing the place to be searched:",
+  "a": [
+   "Use only the address",
+   "Someone unfamiliar with the case could find it",
+   "Use the APN only",
+   "Attach the deed"
+  ],
+  "c": 1,
+  "why": "Make warrant and affidavit descriptions identical. If you find an error before serving, don't serve; fix it."
+ },
+ {
+  "ch": 6,
+  "q": "A residence warrant listing \"garages and outbuildings\" is used to search a converted garage that is a separately rented unit. The search is…",
+  "a": [
+   "Valid",
+   "Invalid — a separate dwelling needs its own warrant",
+   "Valid if connected to the same driveway",
+   "Valid under good faith"
+  ],
+  "c": 1,
+  "why": "PC must exist for each place."
+ },
+ {
+  "ch": 6,
+  "q": "\"Narcotics, paraphernalia… documents and records and fruits and instrumentalities of a violation\" with no limits is…",
+  "a": [
+   "Sufficiently particular",
+   "Overbroad",
+   "Fine for drug cases",
+   "Fine if the affidavit is attached"
+  ],
+  "c": 1,
+  "why": "Tie categories to PC and the crime; brief the team on what may be seized."
+ },
+ {
+  "ch": 6,
+  "q": "Deliberate or reckless false statements or material omissions in an affidavit result in…",
+  "a": [
+   "Automatic suppression",
+   "The court correcting the affidavit and retesting for PC",
+   "No consequence",
+   "A new warrant"
+  ],
+  "c": 1,
+  "why": "Negligent errors have no consequence."
+ },
+ {
+  "ch": 6,
+  "q": "Without a night endorsement, a search warrant may be served…",
+  "a": [
+   "Any time",
+   "Between 7 a.m. and 10 p.m.",
+   "Between 6 a.m. and 10 p.m.",
+   "Only during business hours"
+  ],
+  "c": 1,
+  "why": "A search that begins before 10 p.m. may continue past it."
+ },
+ {
+  "ch": 6,
+  "q": "A search warrant must be executed within…",
+  "a": [
+   "24 hours",
+   "5 days",
+   "10 days",
+   "30 days"
+  ],
+  "c": 2,
+  "why": "Tracking-device warrants: install within 10 days, use for up to 30 days."
+ },
+ {
+  "ch": 6,
+  "q": "Before getting a warrant, securing an occupied home by entering requires…",
+  "a": [
+   "Reasonable suspicion",
+   "PC that evidence is inside and exigency",
+   "Nothing",
+   "Consent"
+  ],
+  "c": 1,
+  "why": "Securing an unoccupied home from outside needs only reasonable suspicion."
+ },
+ {
+  "ch": 6,
+  "q": "While serving a search warrant, you may detain occupants…",
+  "a": [
+   "Only if named in the warrant",
+   "Categorically, if in the immediate vicinity",
+   "Only with reasonable suspicion",
+   "Only after a frisk"
+  ],
+  "c": 1,
+  "why": "Frisks need articulable safety reasons; full searches need more than presence."
+ },
+ {
+  "ch": 6,
+  "q": "Detectives follow two men who left a house about to be searched and stop them 5 minutes away. Under the warrant-detention rule this is…",
+  "a": [
+   "Lawful",
+   "Unlawful — they weren't in the immediate vicinity",
+   "Lawful if they match a description",
+   "Lawful at night"
+  ],
+  "c": 1,
+  "why": "You'd need independent reasonable suspicion."
+ },
+ {
+  "ch": 6,
+  "q": "Documentary evidence held by a lawyer, doctor, psychotherapist or clergy member requires…",
+  "a": [
+   "Consent",
+   "A special master (unless the professional is reasonably suspected of related crime)",
+   "A subpoena only",
+   "Nothing special"
+  ],
+  "c": 1,
+  "why": "The special master takes possession pending a hearing."
+ },
+ {
+  "ch": 6,
+  "q": "For a telephonic search warrant, the entire call must be…",
+  "a": [
+   "Witnessed",
+   "Recorded",
+   "Transcribed by the magistrate",
+   "Done through dispatch"
+  ],
+  "c": 1,
+  "why": "You sign the magistrate's name to the duplicate original when authorized, noting the time."
+ },
+ {
+  "ch": 6,
+  "q": "A pen register or trap-and-trace order lasts up to…",
+  "a": [
+   "10 days",
+   "30 days",
+   "60 days",
+   "90 days"
+  ],
+  "c": 2,
+  "why": "Extensions are available. Notify identified targets within 30 days after it ends unless delayed."
+ },
+ {
+  "ch": 6,
+  "q": "CalECPA warrants must describe…",
+  "a": [
+   "Only the device",
+   "Time periods, target accounts or individuals, apps/services, and types of information",
+   "Only the crime",
+   "The provider's address"
+  ],
+  "c": 1,
+  "why": "Unrelated information must be sealed."
+ },
+ {
+  "ch": 6,
+  "q": "After accessing device information in an emergency under CalECPA, you must…",
+  "a": [
+   "Do nothing",
+   "Within 3 court days, apply for a warrant or move for approval",
+   "Notify the suspect only",
+   "Delete the data"
+  ],
+  "c": 1,
+  "why": "If the court rejects it, the information is destroyed."
+ },
+ {
+  "ch": 6,
+  "q": "A CalECPA warrant with no identified target requires…",
+  "a": [
+   "No notice",
+   "Notifying DOJ within 3 days of execution",
+   "Notifying the provider",
+   "A news release"
+  ],
+  "c": 1,
+  "why": "Known targets get notice at execution unless delayed by court order (up to 90 days, renewable)."
+ },
+ {
+  "ch": 6,
+  "q": "Social media platforms in California must generally comply with search warrants within…",
+  "a": [
+   "24 hours",
+   "72 hours",
+   "10 days",
+   "30 days"
+  ],
+  "c": 1,
+  "why": "They must also maintain a law enforcement contact process and hotline."
+ },
+ {
+  "ch": 6,
+  "q": "California officers may not share information with out-of-state agencies about…",
+  "a": [
+   "Any crime",
+   "Legally protected health care activity, such as abortion, that is lawful in California",
+   "Misdemeanors",
+   "Juvenile cases"
+  ],
+  "c": 1,
+  "why": "Requests may be disguised as other investigations; scrutinize them."
+ },
+ {
+  "ch": 7,
+  "q": "Custodial interrogation of a murder suspect in a fixed place of detention must be…",
+  "a": [
+   "Audio recorded only",
+   "Electronically recorded in its entirety (video for juveniles)",
+   "Recorded only after a waiver",
+   "Summarized in writing"
+  ],
+  "c": 1,
+  "why": "Exceptions must be documented; otherwise voluntariness requires clear and convincing proof."
+ },
+ {
+  "ch": 7,
+  "q": "Miranda warnings are required when…",
+  "a": [
+   "The person is the focus of the investigation",
+   "Custody and interrogation exist at the same time",
+   "Any question is asked",
+   "The person is detained"
+  ],
+  "c": 1,
+  "why": "Rights can't be invoked in advance."
+ },
+ {
+  "ch": 7,
+  "q": "Miranda \"custody\" means…",
+  "a": [
+   "Not free to leave",
+   "Formal arrest, or restraint of the degree associated with arrest",
+   "Being in a police car",
+   "Being a suspect"
+  ],
+  "c": 1,
+  "why": "Ordinary detentions and traffic stops are not Miranda custody."
+ },
+ {
+  "ch": 7,
+  "q": "At a suppression hearing you're asked, \"Was he free to leave?\" The best accurate answer is…",
+  "a": [
+   "\"Yes\"",
+   "\"No, not until I finished investigating, but he was only detained, not under arrest\"",
+   "\"I don't recall\"",
+   "\"He was in custody\""
+  ],
+  "c": 1,
+  "why": "Fourth Amendment detention and Miranda custody are different."
+ },
+ {
+  "ch": 7,
+  "q": "For a juvenile, age is considered in the custody analysis when…",
+  "a": [
+   "Never",
+   "It's known to the officer or objectively apparent",
+   "Under 12 only",
+   "A parent is present"
+  ],
+  "c": 1,
+  "why": "There's no bright line; consider telling juveniles they're free to leave."
+ },
+ {
+  "ch": 7,
+  "q": "Before custodial interrogation and any Miranda waiver, a minor 17 or younger must…",
+  "a": [
+   "Have a parent present",
+   "Consult with legal counsel (non-waivable)",
+   "Sign a written waiver",
+   "Be told the charges"
+  ],
+  "c": 1,
+  "why": "Exceptions: probation officers in normal duties, and limited questions about an imminent threat."
+ },
+ {
+  "ch": 7,
+  "q": "Which phrase is safest when telling a non-custodial suspect about their freedom?",
+  "a": [
+   "\"You can leave when we're done\"",
+   "\"You're free to leave at any time\"",
+   "\"We won't arrest you today\"",
+   "\"This is just routine\""
+  ],
+  "c": 1,
+  "why": "Never promise not to arrest; that can be a promise of leniency."
+ },
+ {
+  "ch": 7,
+  "q": "\"Interrogation\" includes…",
+  "a": [
+   "Only direct questions",
+   "Express questioning or words/actions you should know are reasonably likely to elicit an incriminating response",
+   "Booking questions",
+   "Any conversation"
+  ],
+  "c": 1,
+  "why": "It's judged from the suspect's perspective."
+ },
+ {
+  "ch": 7,
+  "q": "After an invocation, an officer says, \"That was sure a cold thing you did to Jim, selling him that hot car.\" This is…",
+  "a": [
+   "Small talk",
+   "The functional equivalent of interrogation",
+   "A volunteered statement",
+   "Allowed after invocation"
+  ],
+  "c": 1,
+  "why": "It was reasonably likely to elicit an incriminating response."
+ },
+ {
+  "ch": 7,
+  "q": "A suspect in custody blurts out \"I'm guilty\" without any question. The statement is…",
+  "a": [
+   "Suppressed without warnings",
+   "Admissible as volunteered",
+   "Admissible only for impeachment",
+   "Suppressed if he had invoked"
+  ],
+  "c": 1,
+  "why": "Volunteered statements are admissible even after invocation."
+ },
+ {
+  "ch": 7,
+  "q": "Core booking questions (name, DOB, address)…",
+  "a": [
+   "Require Miranda",
+   "Are admissible even if incriminating",
+   "Can't be asked after invocation",
+   "Are testimonial"
+  ],
+  "c": 1,
+  "why": "Questions beyond that you should know may incriminate (e.g., gang affiliation of a gang-murder arrestee) are inadmissible in the case-in-chief without a waiver."
+ },
+ {
+  "ch": 7,
+  "q": "Which is one of the four required Miranda advisements?",
+  "a": [
+   "You may stop answering at any time",
+   "Anything you say may be used against you in court",
+   "You may consult a lawyer immediately",
+   "The charges against you"
+  ],
+  "c": 1,
+  "why": "Silence, used against you, attorney before and during questioning, and appointed free if you can't afford one."
+ },
+ {
+  "ch": 7,
+  "q": "An unintentional, non-coercive Miranda violation means the statement…",
+  "a": [
+   "Is excluded for all purposes",
+   "Is out of the case-in-chief but may impeach; later warned statements and physical evidence aren't tainted",
+   "Is admissible",
+   "Taints all later evidence"
+  ],
+  "c": 1,
+  "why": "Deliberate violations are treated differently."
+ },
+ {
+  "ch": 7,
+  "q": "The deliberate \"question first, warn later\" two-step technique results in…",
+  "a": [
+   "Admission of the warned statement",
+   "Suppression for all purposes",
+   "Impeachment use only",
+   "No consequence"
+  ],
+  "c": 1,
+  "why": "Never deliberately violate Miranda."
+ },
+ {
+  "ch": 7,
+  "q": "Which is the best way to obtain an express waiver?",
+  "a": [
+   "\"Do you want to give up your rights?\"",
+   "\"Do you want to tell your side of the story?\"",
+   "\"Will you talk to me now?\"",
+   "\"Sign here\""
+  ],
+  "c": 1,
+  "why": "Use a simple yes/no question about going forward."
+ },
+ {
+  "ch": 7,
+  "q": "An implied waiver occurs when the suspect…",
+  "a": [
+   "Remains silent",
+   "Is warned, understands, and then willingly answers questions",
+   "Signs nothing",
+   "Asks for a lawyer"
+  ],
+  "c": 1,
+  "why": "Courts look at the whole course of questioning."
+ },
+ {
+  "ch": 7,
+  "q": "Translating \"free of charge\" as libre (free as in liberty)…",
+  "a": [
+   "Is fine",
+   "Can invalidate the waiver",
+   "Is required",
+   "Is better than English"
+  ],
+  "c": 1,
+  "why": "Warnings must be given in a language the suspect understands."
+ },
+ {
+  "ch": 7,
+  "q": "Agreeing that certain topics are \"off the record\"…",
+  "a": [
+   "Is a good rapport technique",
+   "Can make the waiver unknowing and statements inadmissible",
+   "Is required on request",
+   "Has no effect"
+  ],
+  "c": 1,
+  "why": "Make clear nothing is off the record, or re-advise."
+ },
+ {
+  "ch": 7,
+  "q": "Which statement IS an unambiguous invocation of the right to silence?",
+  "a": [
+   "\"I think it's about time for me to stop talking\"",
+   "\"I plead the Fifth\"",
+   "\"I don't have a side of the story\"",
+   "\"Can I talk tomorrow?\""
+  ],
+  "c": 1,
+  "why": "\"I plead the Fifth\" is always an invocation."
+ },
+ {
+  "ch": 7,
+  "q": "Which statement IS an unambiguous request for counsel?",
+  "a": [
+   "\"Maybe I should get a lawyer\"",
+   "\"Could I have an attorney? Because that's not me\" (13-year-old)",
+   "\"How long would a lawyer take?\"",
+   "\"My lawyer told me to keep quiet\""
+  ],
+  "c": 1,
+  "why": "Conditional words like maybe, should, I think and probably usually aren't enough."
+ },
+ {
+  "ch": 7,
+  "q": "If an invocation is ambiguous, you…",
+  "a": [
+   "Must stop",
+   "May ask neutral clarifying questions",
+   "Must continue",
+   "Must get a lawyer"
+  ],
+  "c": 1,
+  "why": "Ambiguity at the initial waiver stage may need clarifying. Once it's clear, stop and don't ask why."
+ },
+ {
+  "ch": 7,
+  "q": "A suspect says he will talk but won't give a written statement without a lawyer. You may…",
+  "a": [
+   "Not continue at all",
+   "Continue the oral interview",
+   "Insist on a written statement",
+   "Call the PD"
+  ],
+  "c": 1,
+  "why": "Honor limited invocations; continue otherwise."
+ },
+ {
+  "ch": 7,
+  "q": "After a valid waiver, re-advisement before a later session is generally unnecessary if it is…",
+  "a": [
+   "Within 7 days",
+   "Reasonably contemporaneous (often within about 24 hours)",
+   "Same day only",
+   "Before arraignment"
+  ],
+  "c": 1,
+  "why": "Consider time, officers, location, reminders and the suspect's sophistication."
+ },
+ {
+  "ch": 7,
+  "q": "After a suspect in custody invokes the right to counsel, police may reinitiate interrogation only if…",
+  "a": [
+   "A different agency asks",
+   "There's a 14-day break from Miranda custody (or the suspect reinitiates)",
+   "It's a different crime",
+   "The suspect met with a lawyer"
+  ],
+  "c": 1,
+  "why": "Other agencies, other crimes, or a lawyer visit don't help."
+ },
+ {
+  "ch": 7,
+  "q": "After an invocation of silence (not counsel), you may try again later if…",
+  "a": [
+   "Immediately",
+   "Substantial time has passed, rights are re-advised and waived, and ideally it's a different crime",
+   "Never",
+   "The suspect is calm"
+  ],
+  "c": 1,
+  "why": "Never wear the suspect down."
+ },
+ {
+  "ch": 7,
+  "q": "Which is a valid reinitiation by the suspect?",
+  "a": [
+   "\"What's going to happen to me now?\"",
+   "\"Can I get some water?\"",
+   "Summoning the detective to say his wife didn't know anyone would be killed",
+   "Asking for a phone call"
+  ],
+  "c": 2,
+  "why": "It must show a desire for a generalized discussion of the investigation. Then re-advise and get a waiver."
+ },
+ {
+  "ch": 7,
+  "q": "An undercover officer posing as an inmate questions a jailed suspect about an UNCHARGED murder. This is…",
+  "a": [
+   "A Miranda violation",
+   "Lawful — no Miranda (doesn't know he's talking to police) and no Sixth Amendment (not charged)",
+   "A Sixth Amendment violation",
+   "Lawful only with a waiver"
+  ],
+  "c": 1,
+  "why": "Don't stack ploys like fake lineups after an invocation."
+ },
+ {
+  "ch": 7,
+  "q": "The rescue doctrine and public safety exception allow…",
+  "a": [
+   "Any questions without warnings",
+   "Narrow, non-coercive questions such as \"Where's the gun?\" without warnings, even after invocation",
+   "Coercion to save a life",
+   "Searches without a warrant"
+  ],
+  "c": 1,
+  "why": "The answers are admissible for all purposes."
+ },
+ {
+  "ch": 7,
+  "q": "In California the Sixth Amendment right to counsel attaches when…",
+  "a": [
+   "A suspect is arrested",
+   "A complaint is filed or an indictment returned",
+   "A Ramey warrant issues",
+   "Miranda is invoked"
+  ],
+  "c": 1,
+  "why": "It's offense-specific. Questioning about uncharged crimes is permitted."
+ },
+ {
+  "ch": 7,
+  "q": "After charges are filed, an informant directed by police to get a cellmate talking about the charged crime…",
+  "a": [
+   "Is fine if he only listens",
+   "Violates the Sixth Amendment if he deliberately elicits statements",
+   "Is fine without Miranda",
+   "Is fine with jail approval"
+  ],
+  "c": 1,
+  "why": "A passive listening post is OK."
+ },
+ {
+  "ch": 7,
+  "q": "A coerced (involuntary) statement may be used…",
+  "a": [
+   "For impeachment",
+   "For no purpose",
+   "In the case-in-chief",
+   "At sentencing only"
+  ],
+  "c": 1,
+  "why": "It violates Fourteenth Amendment due process."
+ },
+ {
+  "ch": 7,
+  "q": "Which tactic is permissible?",
+  "a": [
+   "\"It'll be better with the judge if you cooperate\"",
+   "Telling the suspect his accomplice confessed (even if untrue)",
+   "\"We won't charge you if you're honest\"",
+   "Threatening to hold his mother"
+  ],
+  "c": 1,
+  "why": "Lies are allowed if not likely to make an innocent person confess. Threats and promises of leniency are not."
+ },
+ {
+  "ch": 7,
+  "q": "Pointing out benefits that \"flow naturally\" from honesty (e.g., \"I'll tell the DA you cooperated\")…",
+  "a": [
+   "Is a promise of leniency",
+   "Is generally permissible",
+   "Requires a lawyer present",
+   "Is never allowed"
+  ],
+  "c": 1,
+  "why": "Say on the recording that you can't make promises."
+ },
+ {
+  "ch": 7,
+  "q": "For minors in custodial interrogation, California law prohibits…",
+  "a": [
+   "All questioning",
+   "Threats, physical harm, deception and psychologically manipulative tactics",
+   "Recording",
+   "Breaks"
+  ],
+  "c": 1,
+  "why": "A violation alone won't suppress, but the jury will hear about it."
+ },
+ {
+  "ch": 7,
+  "q": "When taking a hostile witness's statement, confront lies and inconsistencies…",
+  "a": [
+   "At the start",
+   "At the end",
+   "Never",
+   "In writing only"
+  ],
+  "c": 1,
+  "why": "Witnesses often shut down when confronted early."
+ },
+ {
+  "ch": 7,
+  "q": "If a suspect gives an alibi, you should…",
+  "a": [
+   "Accept it",
+   "Get specific details, then immediately contact the alibi witness",
+   "Ignore it",
+   "Ask the DA"
+  ],
+  "c": 1,
+  "why": "Lock in the story and test it fast."
+ },
+ {
+  "ch": 8,
+  "q": "Under PC 859.7, before any identification procedure the witness should first…",
+  "a": [
+   "View photos",
+   "Give a description of the perpetrator",
+   "Sign a waiver",
+   "Meet the suspect"
+  ],
+  "c": 1,
+  "why": "Get it as close in time to the incident as possible."
+ },
+ {
+  "ch": 8,
+  "q": "Lineups under PC 859.7 should be administered…",
+  "a": [
+   "By the case agent",
+   "Blind or blinded, or with a written reason why not",
+   "By a supervisor",
+   "By the DA"
+  ],
+  "c": 1,
+  "why": "The administrator shouldn't know who the suspect is."
+ },
+ {
+  "ch": 8,
+  "q": "Which instruction must be given to an eyewitness before a lineup?",
+  "a": [
+   "\"We caught the suspect\"",
+   "\"The perpetrator may or may not be present\"",
+   "\"Pick the closest match\"",
+   "\"Take your time and guess if unsure\""
+  ],
+  "c": 1,
+  "why": "Also: they shouldn't feel compelled to pick, and the investigation continues either way."
+ },
+ {
+  "ch": 8,
+  "q": "How many suspects may be included in a single lineup?",
+  "a": [
+   "One",
+   "Two",
+   "Up to three",
+   "Any number"
+  ],
+  "c": 0,
+  "why": "Fillers should generally fit the description."
+ },
+ {
+  "ch": 8,
+  "q": "Immediately after a witness picks someone, you must…",
+  "a": [
+   "Confirm it's the right person",
+   "Ask the witness's confidence and record it verbatim, without validating",
+   "Show the suspect's record",
+   "Thank them and end"
+  ],
+  "c": 1,
+  "why": "Don't give information about the person first."
+ },
+ {
+  "ch": 8,
+  "q": "Lineup procedures should be recorded…",
+  "a": [
+   "Only in writing",
+   "With audio and video (audio only if video isn't feasible, with a written reason)",
+   "Only if the suspect is charged",
+   "Never"
+  ],
+  "c": 1,
+  "why": "PC 859.7 requires electronic recording."
+ },
+ {
+  "ch": 8,
+  "q": "Which statement to a witness is improper before an identification?",
+  "a": [
+   "\"Keep an open mind\"",
+   "\"We found your property on him\"",
+   "\"Don't discuss this with other witnesses\"",
+   "\"He may or may not be the person\""
+  ],
+  "c": 1,
+  "why": "Never mention property, admissions, or call the person a \"suspect.\""
+ },
+ {
+  "ch": 8,
+  "q": "The test for an unfair lineup composition is whether…",
+  "a": [
+   "Fillers are nearly identical",
+   "Something made the suspect stand out",
+   "All are the same height",
+   "There are exactly six"
+  ],
+  "c": 1,
+  "why": "Only the suspect's photo bearing his name and ID number = suggestive."
+ },
+ {
+  "ch": 8,
+  "q": "Showups are permitted despite being suggestive because…",
+  "a": [
+   "They're easier",
+   "A prompt showup clears the innocent quickly while memory is fresh",
+   "Courts prefer them",
+   "They don't need documentation"
+  ],
+  "c": 1,
+  "why": "Courts weigh opportunity, attention, time, setup, description accuracy and certainty."
+ },
+ {
+  "ch": 8,
+  "q": "Which is NOT a factor courts weigh for showup reliability?",
+  "a": [
+   "Witness's opportunity to view",
+   "Time between crime and showup",
+   "Accuracy of prior description",
+   "Suspect's criminal record"
+  ],
+  "c": 3,
+  "why": "Witness certainty and the setup are also factors."
+ },
+ {
+  "ch": 8,
+  "q": "A single-photo \"showup\"…",
+  "a": [
+   "Is the preferred method",
+   "Is inherently suggestive — use only when truly necessary",
+   "Is always excluded",
+   "Requires counsel"
+  ],
+  "c": 1,
+  "why": "A multi-photo lineup is better."
+ },
+ {
+  "ch": 8,
+  "q": "After a witness identifies someone, telling them \"You picked the right guy\"…",
+  "a": [
+   "Builds confidence",
+   "Can taint the later in-court ID",
+   "Is required",
+   "Is fine after the report"
+  ],
+  "c": 1,
+  "why": "Never validate or invalidate a pick."
+ },
+ {
+  "ch": 8,
+  "q": "If a pretrial ID was suggestive, the witness may still identify in court if…",
+  "a": [
+   "The jury agrees",
+   "The prosecution shows by clear and convincing evidence an independent origin",
+   "The defendant consents",
+   "It's a felony"
+  ],
+  "c": 1,
+  "why": "Document all IDs and non-IDs."
+ },
+ {
+  "ch": 8,
+  "q": "To get an accurate height estimate from a witness, you can…",
+  "a": [
+   "Suggest a height",
+   "Have them estimate your height as a reference or show it with their hand",
+   "Use the suspect's DMV record",
+   "Skip it"
+  ],
+  "c": 1,
+  "why": "Also ask about distance and viewing time, then read back what you'll write."
+ },
+ {
+  "ch": 8,
+  "q": "While awaiting a showup, a detainee generally should NOT be…",
+  "a": [
+   "Watched",
+   "Moved to another location or fully searched",
+   "Asked for ID",
+   "Kept nearby"
+  ],
+  "c": 1,
+  "why": "Exceptions: PC to arrest, consent, impracticability, or a search condition."
+ },
+ {
+  "ch": 8,
+  "q": "You may transport a detainee to the witness for a showup when…",
+  "a": [
+   "It's faster",
+   "There's PC to arrest, consent, or it's impractical to bring the witness",
+   "The suspect is cuffed",
+   "Always"
+  ],
+  "c": 1,
+  "why": "Conditional consent (\"if you bring me back\") is valid."
+ },
+ {
+  "ch": 8,
+  "q": "A suspect has a right to counsel at…",
+  "a": [
+   "A photo lineup",
+   "A field showup",
+   "A live lineup after criminal proceedings begin",
+   "Any lineup"
+  ],
+  "c": 2,
+  "why": "Never at photo lineups or field showups."
+ },
+ {
+  "ch": 8,
+  "q": "Defense counsel attending a live lineup may…",
+  "a": [
+   "Rearrange participants",
+   "Silently observe, including what witnesses say in the viewing room",
+   "Question witnesses",
+   "Stop the lineup"
+  ],
+  "c": 1,
+  "why": "Ask for their suggestions anyway; adopting reasonable ones undercuts later claims."
+ },
+ {
+  "ch": 8,
+  "q": "If the suspect refuses to cooperate in a live lineup, tell him…",
+  "a": [
+   "He'll be charged with 148",
+   "His refusal may be commented on in court",
+   "He can leave",
+   "Nothing"
+  ],
+  "c": 1,
+  "why": "Document everything everyone says."
+ },
+ {
+  "ch": 8,
+  "q": "Why avoid asking for certainty as a percentage or 1–10 scale?",
+  "a": [
+   "It's illegal",
+   "Witnesses rarely say 100%, which may create doubt; record their own words",
+   "It takes too long",
+   "Defense prefers it"
+  ],
+  "c": 1,
+  "why": "Record verbatim confidence statements instead."
+ },
+ {
+  "ch": 8,
+  "q": "If a showup witness rules the person out, you should…",
+  "a": [
+   "Release them without info",
+   "Get the person's name and address",
+   "Arrest them anyway",
+   "Do a lineup"
+  ],
+  "c": 1,
+  "why": "This keeps them from becoming a defense \"red herring.\""
+ },
+ {
+  "ch": 8,
+  "q": "A composite sketch provides…",
+  "a": [
+   "Probable cause to arrest",
+   "Reasonable suspicion to stop someone who resembles it",
+   "Nothing",
+   "Grounds for a search warrant"
+  ],
+  "c": 1,
+  "why": "Preserve the witness's memory; don't influence them."
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "ch": 2,
+  "audio": "ch02.mp3",
+  "duration": 801,
+  "pdf": "ch02.pdf",
+  "pages": 25
+ },
+ {
+  "ch": 3,
+  "audio": "ch03.mp3",
+  "duration": 754,
+  "pdf": "ch03.pdf",
+  "pages": 17
+ },
+ {
+  "ch": 4,
+  "audio": "ch04.mp3",
+  "duration": 718,
+  "pdf": "ch04.pdf",
+  "pages": 12
+ },
+ {
+  "ch": 5,
+  "audio": "ch05.mp3",
+  "duration": 696,
+  "pdf": "ch05.pdf",
+  "pages": 11
+ },
+ {
+  "ch": 6,
+  "audio": "ch06.mp3",
+  "duration": 801,
+  "pdf": "ch06.pdf",
+  "pages": 15
+ },
+ {
+  "ch": 7,
+  "audio": "ch07.mp3",
+  "duration": 866,
+  "pdf": "ch07.pdf",
+  "pages": 19
+ },
+ {
+  "ch": 8,
+  "audio": "ch08.mp3",
+  "duration": 609,
+  "pdf": "ch08.pdf",
+  "pages": 5
+ },
+ {
+  "ch": 9,
+  "audio": "ch09.mp3",
+  "duration": 577,
+  "pdf": "ch09.pdf",
+  "pages": 4
+ },
+ {
+  "ch": 10,
+  "audio": "ch10.mp3",
+  "duration": 427,
+  "pdf": "ch10.pdf",
+  "pages": 3
+ },
+ {
+  "ch": 11,
+  "audio": "ch11.mp3",
+  "duration": 524,
+  "pdf": "ch11.pdf",
+  "pages": 5
+ },
+ {
+  "ch": 12,
+  "audio": "ch12.mp3",
+  "duration": 492,
+  "pdf": "ch12.pdf",
+  "pages": 4
+ },
+ {
+  "ch": 13,
+  "audio": "ch13.mp3",
+  "duration": 1057,
+  "pdf": "ch13.pdf",
+  "pages": 19
+ },
+ {
+  "ch": 14,
+  "audio": "ch14.mp3",
+  "duration": 744,
+  "pdf": "ch14.pdf",
+  "pages": 9
+ },
+ {
+  "ch": 15,
+  "audio": "ch15.mp3",
+  "duration": 637,
+  "pdf": "ch15.pdf",
+  "pages": 6
+ },
+ {
+  "ch": 16,
+  "audio": "ch16.mp3",
+  "duration": 756,
+  "pdf": "ch16.pdf",
+  "pages": 10
+ },
+ {
+  "ch": 17,
+  "audio": "ch17.mp3",
+  "duration": 676,
+  "pdf": "ch17.pdf",
+  "pages": 5
+ }
+]

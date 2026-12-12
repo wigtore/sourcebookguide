@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sourcebook">
+<title>Sourcebook Study</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Login -->
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <img src="icon.svg" alt="" class="login-icon">
+    <h1>Sourcebook Study</h1>
+    <p class="muted">CA Peace Officer Legal Sourcebook · study guides</p>
+    <label for="pw" class="sr">Password</label>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <button type="submit" class="btn primary" id="loginBtn">Unlock</button>
+    <p id="loginErr" class="err" role="alert"></p>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="topbar">
+    <a href="#/" class="brand"><img src="icon.svg" alt=""><span>Sourcebook</span></a>
+    <form class="topsearch" id="topSearch" role="search">
+      <input type="search" id="topQ" placeholder="Search chapters & policies…" aria-label="Search chapters and policies" autocomplete="off">
+    </form>
+    <nav class="topnav">
+      <a href="#/" data-tab="home">Home</a>
+      <a href="#/policy" data-tab="policy">Policy</a>
+      <a href="#/search" data-tab="search">Search</a>
+      <a href="#/audio" data-tab="audio">Audio</a>
+      <a href="#/guides" data-tab="guides">PDFs</a>
+      <a href="#/quiz" data-tab="quiz">Quiz</a>
+      <a href="#/saved" data-tab="saved">Saved</a>
+    </nav>
+    <div class="topactions">
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <button class="icon-btn" id="lockBtn" title="Lock" aria-label="Lock">⏻</button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div class="player" id="player" hidden>
+    <div class="pl-top">
+      <button class="pl-btn" id="plBack" aria-label="Back 15 seconds">↺15</button>
+      <button class="pl-btn pl-main" id="plPlay" aria-label="Play">▶</button>
+      <button class="pl-btn" id="plFwd" aria-label="Forward 30 seconds">30↻</button>
+      <a class="pl-title" id="plTitle" href="#/audio"></a>
+      <button class="pl-btn pl-speed" id="plSpeed" aria-label="Playback speed">1×</button>
+      <button class="pl-btn" id="plClose" aria-label="Close player">✕</button>
+    </div>
+    <div class="pl-bottom">
+      <span id="plCur">0:00</span>
+      <input type="range" id="plSeek" min="0" max="100" value="0" step="1" aria-label="Seek">
+      <span id="plDur">0:00</span>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-tab="home"><span class="ti">☰</span>Home</a>
+    <a href="#/policy" data-tab="policy"><span class="ti">§</span>Policy</a>
+    <a href="#/search" data-tab="search"><span class="ti">⌕</span>Search</a>
+    <a href="#/audio" data-tab="audio"><span class="ti">♫</span>Audio</a>
+    <a href="#/guides" data-tab="guides"><span class="ti">⎙</span>PDFs</a>
+    <a href="#/quiz" data-tab="quiz"><span class="ti">✓</span>Quiz</a>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

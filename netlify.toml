@@ -1,0 +1,16 @@
+[build]
+  command = "node build.js"
+  publish = "public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/data.enc.json"
+  [headers.values]
+    Cache-Control = "no-cache"
