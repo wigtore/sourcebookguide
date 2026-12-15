@@ -6,7 +6,8 @@ A phone-friendly study site for the CA Peace Officer Legal Sourcebook. It's buil
 - **Read** chapters with a contents menu, find-in-chapter, adjustable text size, dark mode, and the color-coded example boxes.
 - **Save** sections with ★ so you can come back to them.
 - **IPD Policy Manual (2026):** the 194 highlighted policies, each with a Key Points tab and a Detailed tab, grouped by manual chapter. You can filter by number or title, save policies with ★, and run a quiz on a single policy. Policies are included in search (use the "Policy Manual" filter to search only policies), and both Policy Manual PDFs (Key Points, plus Detailed with practice questions) are on the PDFs page.
-- **Quiz** with 843 questions: 290 from the Legal Sourcebook and 553 from the Policy Manual. Pick a source (Sourcebook, Policy Manual or both) and filter by chapter. You can also review the questions you missed.
+- **Peace Officers' Bill of Rights (POBR):** Gov. Code 3300–3313 in plain language, with examples, memory hooks, scenario drills, a quiz and a PDF.
+- **Quiz** with 892 questions: 290 from the Legal Sourcebook, 553 from the Policy Manual and 49 on POBR. Pick a source (Sourcebook, Policy Manual, POBR or all) and filter by chapter. You can also review the questions you missed.
 - **Audio guides:** 16 Sergeant's Study Hour episodes (about 2 hr 50 min). The player keeps going while you browse and has 15-second back / 30-second forward buttons and 0.75×–2× speed. It remembers your place in each episode, can auto-play the next chapter, and works with lock-screen controls.
 - **PDF guides:** the printable study guide for every chapter, which you can open or download.
 - Each chapter page has **Listen** and **PDF** buttons at the top.
@@ -50,6 +51,7 @@ The `media/` folder is about 87 MB: 16 MP3s, each under 9 MB, and 16 PDFs. That'
   `{ "ch": 12, "q": "Question", "a": ["A","B","C","D"], "c": 1, "why": "Explanation" }`
 
 - **Audio & PDFs:** `media/audio/chNN.mp3` and `media/pdf/chNN.pdf`, listed in `content/media.json` with the duration in seconds and the page count.
+- **Other guides:** list them in `content/guides.json`, with the text in `content/guides/<slug>.html` and the PDF in `media/pdf/`.
 
 Commit your changes and Netlify rebuilds the site automatically.
 

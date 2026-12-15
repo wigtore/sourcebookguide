@@ -18,6 +18,9 @@
   let ENC = null;       // encrypted file
   let KEY = null;       // AES key (kept in memory for media decryption)
   const view = $("#view");
+  const POBR = 3300;    // Gov. Code 3300: guides outside the Sourcebook carry their own label and slug
+  const chLab = (n) => DATA.byNum[n]?.label || "Ch. " + n;
+  const sbChs = () => DATA.chapters.filter((c) => !c.label);
 
   // ---------- theme & font size ----------
   const applyTheme = () => { const t = store.get("theme", ""); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
@@ -106,7 +109,7 @@
     const run = (needAll) => {
       const out = [];
       for (const s of DATA.sections) {
-        if (chFilter === "pm" ? !s.pol : chFilter === "sb" ? !!s.pol : chFilter && s.ch !== chFilter) continue;
+        if (chFilter === "pm" ? !s.pol : chFilter === "sb" ? !!s.pol || !!DATA.byNum[s.ch]?.label : chFilter && s.ch !== chFilter) continue;
         let score = 0, hits = 0;
         for (const t of terms) {
           const c = count(s.lc, t);
@@ -303,7 +306,18 @@
             <button class="btn small" data-popen="${i}">Open</button>
             <button class="btn small" data-pdl="${i}" aria-label="Download">⇩</button>`}
           </div>
-        </div>`).join("") + `<div class="section-label">Legal Sourcebook</div>` : ""}
+        </div>`).join("") + "" : ""}
+      ${DATA.byNum[POBR] ? `<div class="section-label">Officer rights</div>
+        <div class="media-row">
+          <span class="num wide">POBR</span>
+          <div class="info"><a href="#/ch/${POBR}">${esc(DATA.byNum[POBR].title)}</a><small>${DATA.byNum[POBR].pages} pages</small></div>
+          <div class="acts">
+            ${PLAIN ? `<a class="btn small" href="${mediaPath(DATA.byNum[POBR].pdf, "application/pdf")}" target="_blank" rel="noopener">Open PDF</a>` : `
+            <button class="btn small" id="gOpen">Open</button>
+            <button class="btn small" id="gDl" aria-label="Download POBR PDF">⇩</button>`}
+          </div>
+        </div>` : ""}
+      <div class="section-label">Legal Sourcebook</div>
       ${DATA.media.map((m) => `
         <div class="media-row">
           <span class="num">${m.ch}</span>
@@ -316,6 +330,7 @@
         </div>`).join("")}`;
     $$("[data-open]").forEach((b) => (b.onclick = () => openPdf(DATA.mediaByCh[+b.dataset.open])));
     $$("[data-dl]").forEach((b) => (b.onclick = () => downloadPdf(DATA.mediaByCh[+b.dataset.dl])));
+    if ($("#gOpen")) { $("#gOpen").onclick = () => openPdf(DATA.byNum[POBR]); $("#gDl").onclick = () => downloadPdf(DATA.byNum[POBR]); }
     $$("[data-popen]").forEach((b) => (b.onclick = () => openPdf(DATA.pmPdfs[+b.dataset.popen])));
     $$("[data-pdl]").forEach((b) => (b.onclick = () => downloadPdf(DATA.pmPdfs[+b.dataset.pdl])));
   }
@@ -327,7 +342,7 @@
   let lastQ = "", lastQCh = 0;
   const toName = (path) => {
     const p = path.split("/").filter(Boolean);
-    if (p[0] === "ch") return "ch-" + p[1];
+    if (p[0] === "ch") return DATA.byNum[p[1]]?.slug || "ch-" + p[1];
     if (p[0] === "p") return "p-" + p[1];
     if (p[0] === "guides") return "pdfs";
     return p[0] || "";
@@ -347,7 +362,8 @@
     const name = location.hash.replace(/^#/, "");
     if (name.startsWith("/")) { const [path, qs] = name.split("?"); return { parts: path.split("/").filter(Boolean), params: new URLSearchParams(qs || "") }; }
     const m = name.match(/^ch-(\d+)$/), pm = name.match(/^p-(\d+)$/);
-    const parts = m ? ["ch", m[1]] : pm ? ["p", pm[1]] : name === "pdfs" ? ["guides"] : name ? [name] : [];
+    const own = DATA.chapters.find((c) => c.slug && c.slug === name);
+    const parts = own ? ["ch", String(own.n)] : m ? ["ch", m[1]] : pm ? ["p", pm[1]] : name === "pdfs" ? ["guides"] : name ? [name] : [];
     const params = pending; pending = new URLSearchParams();
     return { parts, params };
   }
@@ -377,7 +393,7 @@
     const examples = ["knock notice", "\"probable cause\"", "curtilage", "Miranda juvenile", "EPO", "23152", "dog sniff", "inventory"];
     view.innerHTML = `
       <h1 class="page-title">Sergeant's Exam Study</h1>
-      <p class="page-sub">Legal Sourcebook: ${DATA.chapters.length} chapters${DATA.policies.length ? ` · IPD Policy Manual: ${DATA.policies.length} policies` : ""} · ${DATA.quiz.length} quiz questions</p>
+      <p class="page-sub">Legal Sourcebook: ${sbChs().length} chapters${DATA.byNum[POBR] ? " · Peace Officers' Bill of Rights" : ""}${DATA.policies.length ? ` · IPD Policy Manual: ${DATA.policies.length} policies` : ""} · ${DATA.quiz.length} quiz questions</p>
       <form class="searchbox" id="homeSearch"><input type="search" id="homeQ" placeholder="Search keywords, codes, cases…" aria-label="Search" autocomplete="off"></form>
       <div class="chips">${examples.map((x) => `<button class="chip" data-q="${esc(x)}">${esc(x.replace(/"/g, ""))}</button>`).join("")}</div>
       <div class="home-links">
@@ -386,9 +402,12 @@
         <a href="#/guides"><span>⎙</span>PDFs<small>printable</small></a>
         <a href="#/saved"><span>★</span>Saved<small>${store.get("bm", []).length} items</small></a>
       </div>
-      ${lastCh ? `<a class="resume" href="#/ch/${last.ch}?s=${encodeURIComponent(last.id || "")}"><span><small>Continue reading</small>Ch. ${last.ch} · ${esc(lastCh.title)}</span><span>→</span></a>` : ""}
+      ${lastCh ? `<a class="resume" href="#/ch/${last.ch}?s=${encodeURIComponent(last.id || "")}"><span><small>Continue reading</small>${chLab(last.ch)} · ${esc(lastCh.title)}</span><span>→</span></a>` : ""}
+      ${DATA.byNum[POBR] ? `<div class="section-label">Officer rights</div>
+      <div class="grid"><a class="card" href="#/ch/${POBR}"><span class="num wide">POBR</span>
+        <span><h3>${esc(DATA.byNum[POBR].title)}</h3><p>Gov. Code 3300–3313 · ${DATA.quiz.filter((q) => q.ch === POBR).length} quiz questions</p></span></a></div>` : ""}
       <div class="section-label">Legal Sourcebook chapters</div>
-      <div class="grid">${DATA.chapters.map((c) => `
+      <div class="grid">${sbChs().map((c) => `
         <a class="card" href="#/ch/${c.n}"><span class="num">${c.n}</span>
           <span><h3>${esc(c.title)}</h3><p>${c.toc.filter((t) => t.level === 2).length} sections</p></span></a>`).join("")}
       </div>`;
@@ -406,7 +425,8 @@
       <div class="chips" id="chFilter">
         <button class="chip ${!ch ? "on" : ""}" data-ch="0">All</button>
         ${DATA.policies.length ? `<button class="chip ${ch === "pm" ? "on" : ""}" data-ch="pm">Policy Manual</button><button class="chip ${ch === "sb" ? "on" : ""}" data-ch="sb">Sourcebook</button>` : ""}
-        ${DATA.chapters.map((c) => `<button class="chip ${ch === c.n ? "on" : ""}" data-ch="${c.n}" title="${esc(c.title)}">Ch ${c.n}</button>`).join("")}
+        ${DATA.byNum[POBR] ? `<button class="chip ${ch === POBR ? "on" : ""}" data-ch="${POBR}">POBR</button>` : ""}
+        ${sbChs().map((c) => `<button class="chip ${ch === c.n ? "on" : ""}" data-ch="${c.n}" title="${esc(c.title)}">Ch ${c.n}</button>`).join("")}
       </div>
       <div id="results"></div>`;
     const input = $("#sQ");
@@ -421,7 +441,7 @@
       box.innerHTML = `<p class="hint">${results.length} section${results.length === 1 ? "" : "s"}${partial ? " (partial matches — not every word found)" : ""}</p>` +
         results.slice(0, 80).map(({ s }) => `
           <a class="result" href="${s.pol ? `#/p/${s.pol}?q=${enc}` : `#/ch/${s.ch}?s=${s.id}&q=${enc}`}">
-            <div class="where">${s.pol ? `<span class="srcbadge">Policy</span> ${esc(s.parent)}` : `Ch. ${s.ch} · ${esc(DATA.byNum[s.ch].title)}${s.parent ? " › " + esc(s.parent) : ""}`}</div>
+            <div class="where">${s.pol ? `<span class="srcbadge">Policy</span> ${esc(s.parent)}` : `${chLab(s.ch)} · ${esc(DATA.byNum[s.ch].title)}${s.parent ? " › " + esc(s.parent) : ""}`}</div>
             <h4>${highlight(s.title, terms)}</h4>
             <p>${snippet(s.text, terms)}</p>
           </a>`).join("");
@@ -452,10 +472,14 @@
           <button class="btn small" id="findBtn">Find</button>
         </div>
       </div>
-      <h1 class="page-title">Ch. ${n} · ${esc(c.title)}</h1>
+      <h1 class="page-title">${chLab(n)} · ${esc(c.title)}</h1>
       ${DATA.mediaByCh[n] ? `<div class="chapter-media">
         <button class="btn accent" id="chListen">▶ Listen · ${fmtMin(DATA.mediaByCh[n].duration)}</button>
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(DATA.mediaByCh[n].pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</a>` : `<button class="btn accent" id="chPdf">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</button>`}
+      </div>` : ""}
+      ${c.pdf ? `<div class="chapter-media">
+        <button class="btn accent" id="chQuiz">✓ Quiz · ${DATA.quiz.filter((x) => x.ch === n).length} questions</button>
+        ${PLAIN ? `<a class="btn accent" href="${mediaPath(c.pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${c.pages} pg</a>` : `<button class="btn accent" id="guidePdf">⎙ PDF · ${c.pages} pg</button>`}
       </div>` : ""}
       <div class="legend"><span class="lg-ok">Green = upheld / proper</span><span class="lg-bad">Red = unlawful / mistake</span><span class="lg-ex">Yellow = illustration</span></div>
       <div class="findbar" id="findbar" hidden>
@@ -470,8 +494,8 @@
       </ol></details>
       <article class="content" id="content">${c.html}</article>
       <div class="pager">
-        ${prev ? `<a href="#/ch/${prev.n}"><small>← Previous</small>Ch. ${prev.n} · ${esc(prev.title)}</a>` : "<span></span>"}
-        ${next ? `<a class="next" href="#/ch/${next.n}"><small>Next →</small>Ch. ${next.n} · ${esc(next.title)}</a>` : "<span></span>"}
+        ${prev ? `<a href="#/ch/${prev.n}"><small>← Previous</small>${chLab(prev.n)} · ${esc(prev.title)}</a>` : "<span></span>"}
+        ${next ? `<a class="next" href="#/ch/${next.n}"><small>Next →</small>${chLab(next.n)} · ${esc(next.title)}</a>` : "<span></span>"}
       </div>
       <button class="totop" id="totop" aria-label="Back to top">↑</button>`;
 
@@ -479,6 +503,8 @@
       $("#chListen").onclick = () => playChapter(n);
       if (!PLAIN) $("#chPdf").onclick = () => openPdf(DATA.mediaByCh[n]);
     }
+    if ($("#guidePdf")) $("#guidePdf").onclick = () => openPdf(c);
+    if ($("#chQuiz")) $("#chQuiz").onclick = () => { store.set("quizSrc", "pobr"); go("#/quiz"); };
     const content = $("#content");
     // bookmark buttons on headings
     $$("h2[id], h3[id]", content).forEach((h) => {
@@ -538,7 +564,7 @@
     window.onscroll = () => {
       clearTimeout(st);
       st = setTimeout(() => {
-        if (location.hash !== "#ch-" + n) return;
+        if (location.hash !== "#" + toName("/ch/" + n)) return;
         let cur = "";
         for (const h of heads) { if (h.getBoundingClientRect().top < 120) cur = h.id; else break; }
         store.set("last", { ch: n, id: cur });
@@ -652,7 +678,7 @@
           <h4>${b.pol} · ${esc(DATA.polByNum[b.pol].title)}</h4>
         </a>` : `
         <a class="result" href="#/ch/${b.ch}?s=${b.id}">
-          <div class="where">Ch. ${b.ch} · ${esc(DATA.byNum[b.ch].title)}</div>
+          <div class="where">${chLab(b.ch)} · ${esc(DATA.byNum[b.ch].title)}</div>
           <h4>${esc(b.title)}</h4>
         </a>`).join("") : `<div class="empty">Nothing saved yet.</div>`}
       <div class="section-label">Quiz</div>
@@ -668,21 +694,22 @@
     window.onscroll = null;
     const hasPm = DATA.quiz.some((q) => q.pol);
     let src = hasPm ? store.get("quizSrc", "sb") : "sb";
-    const sbQ = DATA.quiz.filter((q) => !q.pol), pmQ = DATA.quiz.filter((q) => q.pol);
+    const sbQ = DATA.quiz.filter((q) => !q.pol && q.ch !== POBR), poQ = DATA.quiz.filter((q) => q.ch === POBR), pmQ = DATA.quiz.filter((q) => q.pol);
     const chs = [...new Set(sbQ.map((q) => q.ch))].sort((a, b) => a - b);
     const sel = new Set(store.get("quizCh", []));
     const psel = new Set(store.get("quizPch", []));
     const missed = store.get("missed", []);
     const chipsFor = () => src === "pm"
       ? `<button class="chip ${psel.size ? "" : "on"}" data-ch="0">All</button>` + DATA.pchs.map(([n, name]) => `<button class="chip ${psel.has(n) ? "on" : ""}" data-ch="${n}" title="${esc(name)}">Ch ${n} · ${esc(name)}</button>`).join("")
-      : src === "both" ? `<span class="muted">All chapters from both sources.</span>`
+      : src === "pobr" ? `<span class="muted">All of the Peace Officers' Bill of Rights (Gov. Code 3300–3313).</span>`
+      : src === "both" ? `<span class="muted">Everything, from every source.</span>`
       : `<button class="chip ${sel.size ? "" : "on"}" data-ch="0">All</button>` + chs.map((c) => `<button class="chip ${sel.has(c) ? "on" : ""}" data-ch="${c}" title="${esc(DATA.byNum[c]?.title || "")}">Ch ${c}</button>`).join("");
     view.innerHTML = `
       <h1 class="page-title">Quiz</h1>
-      <p class="page-sub">${sbQ.length} Legal Sourcebook questions${hasPm ? ` · ${pmQ.length} Policy Manual questions` : ""}.</p>
+      <p class="page-sub">${sbQ.length} Legal Sourcebook questions${hasPm ? ` · ${pmQ.length} Policy Manual questions` : ""}${poQ.length ? ` · ${poQ.length} POBR questions` : ""}.</p>
       ${hasPm ? `<div class="panel"><h3>Source</h3>
         <div class="chips" id="qsrc" style="margin:0">
-          ${[["sb", "Legal Sourcebook"], ["pm", "Policy Manual"], ["both", "Both"]].map(([k, l]) => `<button class="chip ${src === k ? "on" : ""}" data-src="${k}">${l}</button>`).join("")}
+          ${[["sb", "Legal Sourcebook"], ["pm", "Policy Manual"], ...(poQ.length ? [["pobr", "POBR"]] : []), ["both", "All sources"]].map(([k, l]) => `<button class="chip ${src === k ? "on" : ""}" data-src="${k}">${l}</button>`).join("")}
         </div></div>` : ""}
       <div class="panel"><h3>Chapters</h3>
         <div class="chips" id="qch" style="margin:0">${chipsFor()}</div></div>
@@ -708,7 +735,7 @@
     }));
     $$("#qlen .chip").forEach((b) => (b.onclick = () => { store.set("quizLen", +b.dataset.n); $$("#qlen .chip").forEach((x) => x.classList.toggle("on", x === b)); }));
     $("#qStart").onclick = () => {
-      let pool = src === "both" ? DATA.quiz : src === "pm" ? pmQ.filter((q) => !psel.size || psel.has(q.pch)) : sbQ.filter((q) => !sel.size || sel.has(q.ch));
+      let pool = src === "both" ? DATA.quiz : src === "pobr" ? poQ : src === "pm" ? pmQ.filter((q) => !psel.size || psel.has(q.pch)) : sbQ.filter((q) => !sel.size || sel.has(q.ch));
       const n = store.get("quizLen", 10);
       pool = shuffle(pool); if (n) pool = pool.slice(0, n);
       runQuiz(pool);
@@ -726,7 +753,7 @@
         <div class="qprog"><span>Question ${i + 1} of ${qs.length}</span><span>${right} correct</span></div>
         <div class="bar"><i style="width:${(i / qs.length) * 100}%"></i></div>
         <div class="panel">
-          ${q.pol ? `<a class="qtag" href="#/p/${q.pol}">Policy ${q.pol} · ${esc(DATA.polByNum[q.pol]?.title || "")}</a>` : `<a class="qtag" href="#/ch/${q.ch}">Ch. ${q.ch} · ${esc(DATA.byNum[q.ch]?.title || "")}</a>`}
+          ${q.pol ? `<a class="qtag" href="#/p/${q.pol}">Policy ${q.pol} · ${esc(DATA.polByNum[q.pol]?.title || "")}</a>` : `<a class="qtag" href="#/ch/${q.ch}">${chLab(q.ch)} · ${esc(DATA.byNum[q.ch]?.title || "")}</a>`}
           <p class="qtext">${esc(q.q)}</p>
           <div id="opts">${order.map((o) => `<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div>
           <div id="after"></div>
@@ -756,7 +783,7 @@
           <div class="row"><button class="btn primary" id="again" style="flex:1">${onDone ? "Back to policy" : "New quiz"}</button></div>
         </div>
         ${wrongList.length ? `<div class="section-label">Review</div>` + wrongList.map((q) => `
-          <div class="panel">${q.pol ? `<a class="qtag" href="#/p/${q.pol}">Policy ${q.pol}</a>` : `<a class="qtag" href="#/ch/${q.ch}">Ch. ${q.ch}</a>`}
+          <div class="panel">${q.pol ? `<a class="qtag" href="#/p/${q.pol}">Policy ${q.pol}</a>` : `<a class="qtag" href="#/ch/${q.ch}">${chLab(q.ch)}</a>`}
             <p style="margin:0 0 6px;font-weight:600">${esc(q.q)}</p>
             <p style="margin:0 0 6px;color:var(--ok-ink)">✓ ${esc(q.a[q.c])}</p>
             ${q.why ? `<p class="muted" style="margin:0;font-size:.9rem">${esc(q.why)}</p>` : ""}</div>`).join("") : ""}`;

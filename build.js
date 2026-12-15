@@ -36,15 +36,19 @@ const stripTags = (s) => decode(s.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ")
 // ---------- chapters ----------
 const chDir = path.join(ROOT, "content", "chapters");
 const files = fs.readdirSync(chDir).filter((f) => /^ch\d+\.html$/.test(f)).sort();
+// guides outside the Sourcebook (e.g. POBR): content/guides.json + content/guides/<slug>.html + media/pdf/<pdf>
+const guidesPath = path.join(ROOT, "content", "guides.json");
+const guides = fs.existsSync(guidesPath) ? JSON.parse(fs.readFileSync(guidesPath, "utf8")) : [];
 const chapters = [];
 const sections = [];
 
-for (const f of files) {
-  const n = parseInt(f.match(/\d+/)[0], 10);
-  let html = fs.readFileSync(path.join(chDir, f), "utf8");
+for (const f of [...files, ...guides]) {
+  const guide = typeof f === "object" ? f : null;
+  const n = guide ? guide.n : parseInt(f.match(/\d+/)[0], 10);
+  let html = fs.readFileSync(guide ? path.join(ROOT, "content", "guides", guide.slug + ".html") : path.join(chDir, f), "utf8");
 
   const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/);
-  const title = h1 ? stripTags(h1[1]) : `Chapter ${n}`;
+  const title = guide ? guide.title : h1 ? stripTags(h1[1]) : `Chapter ${n}`;
 
   // drop print-only header/footer pieces
   html = html
@@ -59,7 +63,7 @@ for (const f of files) {
   const toc = [];
   let i = 0;
   html = html.replace(/<(h2|h3)>([\s\S]*?)<\/\1>/g, (m, tag, inner) => {
-    const id = `c${n}-s${++i}`;
+    const id = `${guide ? guide.slug : "c" + n}-s${++i}`;
     toc.push({ id, level: tag === "h2" ? 2 : 3, text: stripTags(inner) });
     return `<${tag} id="${id}">${inner}</${tag}>`;
   });
@@ -82,7 +86,7 @@ for (const f of files) {
     });
   }
 
-  chapters.push({ n, title, html: html.trim(), toc });
+  chapters.push({ n, title, ...guide, html: html.trim(), toc });
 }
 
 // ---------- quiz ----------
@@ -127,6 +131,7 @@ if (PLAIN_DIR) {
     fs.copyFileSync(path.join(ROOT, "media", "pdf", item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
     fs.copyFileSync(path.join(ROOT, "media", "audio", item.audio), path.join(PLAIN_DIR, "audio", item.audio));
   }
+  for (const item of guides) fs.copyFileSync(path.join(ROOT, "media", "pdf", item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
   for (const item of pmPdfs) fs.copyFileSync(path.join(pmDir, item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
   for (const f of fs.readdirSync(path.join(ROOT, "src"))) fs.copyFileSync(path.join(ROOT, "src", f), path.join(PLAIN_DIR, f));
   console.log(`Plain build: ${chapters.length} chapters, ${quiz.length} questions, ${media.length * 2} media files -> ${PLAIN_DIR}`);
@@ -155,7 +160,7 @@ fs.writeFileSync(
 // each file -> public/m/<name>.enc  =  12-byte IV + AES-GCM ciphertext (+tag)
 fs.mkdirSync(path.join(OUT, "m"), { recursive: true });
 let mediaCount = 0, mediaBytes = 0;
-for (const item of media) {
+for (const item of [...media, ...guides]) {
   for (const [dir, name] of [["pdf", item.pdf], ["audio", item.audio]]) {
     if (!name) continue;
     const src = path.join(ROOT, "media", dir, name);
