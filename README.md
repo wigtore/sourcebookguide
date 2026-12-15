@@ -4,7 +4,7 @@ A phone-friendly study site for the CA Peace Officer Legal Sourcebook. It's buil
 
 - **Search** every chapter by keyword, statute number, or "exact phrase". You can filter by chapter, and results open at the matching section with the search terms highlighted.
 - **Read** chapters with a contents menu, find-in-chapter, adjustable text size, dark mode, and the color-coded example boxes.
-- **Save** sections with ★ so you can come back to them.
+- **Save** sections with ★ so you can come back to them. The bookmark button on every chapter and policy saves your exact spot, and quiz questions can be bookmarked too. Everything is listed under **Saved**, and stays in that browser.
 - **IPD Policy Manual (2026):** the 194 highlighted policies, each with a Key Points tab and a Detailed tab, grouped by manual chapter. You can filter by number or title, save policies with ★, and run a quiz on a single policy. Policies are included in search (use the "Policy Manual" filter to search only policies), and both Policy Manual PDFs (Key Points, plus Detailed with practice questions) are on the PDFs page.
 - **Peace Officers' Bill of Rights (POBR):** Gov. Code 3300–3313 in plain language, with examples, memory hooks, scenario drills, a quiz and a PDF.
 - **Quiz** with 892 questions: 290 from the Legal Sourcebook, 553 from the Policy Manual and 49 on POBR. Pick a source (Sourcebook, Policy Manual, POBR or all) and filter by chapter. You can also review the questions you missed.

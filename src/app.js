@@ -371,6 +371,7 @@
   function route() {
     if (!DATA) return;
     const { parts, params } = parseHash();
+    setReading(null);
     window.scrollTo(0, 0);
     const [a, b] = parts;
     if (a === "ch" && DATA.byNum[b]) { setTab("home"); renderChapter(+b, params); }
@@ -400,7 +401,7 @@
         ${DATA.policies.length ? `<a href="#/policy"><span>§</span>Policy<small>${DATA.policies.length} policies</small></a>` : ""}
         <a href="#/audio"><span>♫</span>Audio<small>${(DATA.media || []).length} episodes</small></a>
         <a href="#/guides"><span>⎙</span>PDFs<small>printable</small></a>
-        <a href="#/saved"><span>★</span>Saved<small>${store.get("bm", []).length} items</small></a>
+        <a href="#/saved"><span>★</span>Saved<small>${savedCount()} item${savedCount() === 1 ? "" : "s"}</small></a>
       </div>
       ${lastCh ? `<a class="resume" href="#/ch/${last.ch}?s=${encodeURIComponent(last.id || "")}"><span><small>Continue reading</small>${chLab(last.ch)} · ${esc(lastCh.title)}</span><span>→</span></a>` : ""}
       ${DATA.byNum[POBR] ? `<div class="section-label">Officer rights</div>
@@ -456,6 +457,73 @@
     draw();
     if (!q) input.focus();
   }
+
+  // ---------- bookmarks: exact reading spots ("spots") and quiz questions ("qbm") ----------
+  // spot = { t: id/time, ch | pol, tab, i: block index, snip: text used to find it again, title: nearest heading }
+  const spots = () => store.get("spots", []);
+  const qbm = () => store.get("qbm", []);
+  const savedCount = () => store.get("bm", []).length + spots().length + qbm().length;
+  let reading = null;   // { ch } or { pol, tab } while a guide is open
+  const BLOCKS = "h2, h3, h4, p, li, tr, summary, .key, .ex, .tip";
+  const blocks = () => $$(BLOCKS, $("#content") || document.createElement("i")).filter((el) => !el.querySelector(BLOCKS) && !el.closest("details p"));
+  const blockText = (el) => {
+    const c = el.cloneNode(true);
+    $$(".bm", c).forEach((b) => b.remove());
+    $$("b.t", c).forEach((b) => b.append(": "));
+    $$("td + td, th + th", c).forEach((b) => b.prepend(" · "));
+    return c.textContent.replace(/\s+/g, " ").trim().slice(0, 160);
+  };
+  const readTop = () => $(".topbar").getBoundingClientRect().bottom + (!$("#findbar")?.hidden && $("#findbar") ? $("#findbar").offsetHeight + 8 : 0);
+  const here = (s) => reading && (reading.pol ? s.pol === reading.pol && s.tab === reading.tab : s.ch === reading.ch);
+  function findBlock(s, list = blocks()) {
+    if (list[s.i] && blockText(list[s.i]) === s.snip) return list[s.i];
+    return list.find((el) => blockText(el) === s.snip) || null;
+  }
+  function currentBlock() {
+    const list = blocks(), top = readTop() + 4;
+    const i = list.findIndex((el) => el.getBoundingClientRect().top >= top - 1);
+    return i < 0 ? { el: list[list.length - 1], i: list.length - 1 } : { el: list[i], i };
+  }
+  function paintSpots() {
+    const btn = $("#spotBtn");
+    btn.hidden = !reading;
+    if (!reading) return;
+    const list = blocks();
+    $$(".spot", $("#content")).forEach((el) => el.classList.remove("spot"));
+    spots().filter(here).forEach((s) => findBlock(s, list)?.classList.add("spot"));
+    updateSpotBtn();
+  }
+  function updateSpotBtn() {
+    if (!reading) return;
+    const on = !!currentBlock().el?.classList.contains("spot"), btn = $("#spotBtn");
+    btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
+    btn.setAttribute("aria-label", on ? "Remove bookmark here" : "Bookmark this spot"); btn.title = btn.getAttribute("aria-label");
+  }
+  function setReading(r) { reading = r; paintSpots(); }
+  function flashEl(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  function goToSpot(id) {
+    const s = spots().find((x) => x.t === id), el = s && findBlock(s);
+    if (!el) { if (s) toast("That passage has changed. Opened the guide instead."); return; }
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - readTop() - 10);
+    flashEl(el); updateSpotBtn();
+  }
+  $("#spotBtn").onclick = () => {
+    const { el, i } = currentBlock();
+    if (!el) return;
+    if (el.classList.contains("spot")) {
+      const gone = spots().filter(here).filter((s) => findBlock(s) === el).map((s) => s.t);
+      store.set("spots", spots().filter((s) => !gone.includes(s.t))); toast("Bookmark removed");
+    } else {
+      const heads = blocks().slice(0, i + 1).filter((b) => /^H[234]$/.test(b.tagName));
+      const s = { t: Date.now(), ...reading, i, snip: blockText(el), title: heads.length ? blockText(heads[heads.length - 1]) : "" };
+      store.set("spots", [s, ...spots()]);
+      const ok = spots().some((x) => x.t === s.t);
+      toast(ok ? "Bookmarked. Find it under Saved" : "This browser is blocking saved data"); if (ok) flashEl(el);
+    }
+    paintSpots();
+  };
+  let spotTick = 0;
+  window.addEventListener("scroll", () => { if (reading && !spotTick) spotTick = setTimeout(() => { spotTick = 0; updateSpotBtn(); }, 120); }, { passive: true });
 
   // ---------- chapter reader ----------
   function renderChapter(n, params) {
@@ -554,8 +622,10 @@
     // highlight search terms and jump to section
     const q = params.get("q");
     if (q) { fb.hidden = false; fq.value = q; marks = markIn(content, parseQuery(q)); $("#findCount").textContent = `${marks.length} match${marks.length === 1 ? "" : "es"}`; }
-    const s = params.get("s");
-    if (s) requestAnimationFrame(() => goTo(s, true));
+    setReading({ ch: n });
+    const s = params.get("s"), spot = +params.get("spot");
+    if (spot) requestAnimationFrame(() => goToSpot(spot));
+    else if (s) requestAnimationFrame(() => goTo(s, true));
     store.set("last", { ch: n, id: s || "" });
 
     // remember the section in view
@@ -646,10 +716,12 @@
       content.innerHTML = tab === "key" ? p.key
         : `<div class="plabel">Key points</div>${p.key}<div class="plabel">Section by section</div>${p.detail}`;
       $$(".tab[data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+      setReading({ pol: num, tab });
       if (q) { const marks = markIn(content, parseQuery(q)); if (marks[0]) requestAnimationFrame(() => marks[0].scrollIntoView({ block: "center" })); }
     };
     $$(".tab[data-t]").forEach((b) => (b.onclick = () => { tab = b.dataset.t; store.set("polTab", tab); draw(); }));
     draw();
+    if (+params.get("spot")) requestAnimationFrame(() => goToSpot(+params.get("spot")));
     if (qs.length) $("#pQuizBtn").onclick = () => runQuiz(shuffle(qs), () => go("#/p/" + num));
     $("#pBm").onclick = () => {
       let list = store.get("bm", []);
@@ -669,9 +741,22 @@
     window.onscroll = null;
     const list = store.get("bm", []).filter((b) => (b.pol ? DATA.polByNum[b.pol] : DATA.byNum[b.ch]));
     const missed = store.get("missed", []);
+    const marksList = spots().filter((s) => (s.pol ? DATA.polByNum[s.pol] : DATA.byNum[s.ch]));
+    const qList = qbm().map((t) => DATA.quiz.find((q) => q.q === t)).filter(Boolean);
     view.innerHTML = `
       <h1 class="page-title">Saved</h1>
-      <p class="page-sub">Tap ★ on any section heading or policy to save it here. Saved items stay on this device.</p>
+      <p class="page-sub">While reading, tap the bookmark button to save your exact spot, or ★ to save a whole section or policy. Saved items stay in this browser on this device.</p>
+      <div class="section-label">Bookmarks</div>
+      ${marksList.length ? marksList.map((s) => `
+        <div class="saved-row"><a class="result" href="${s.pol ? `#/p/${s.pol}?t=${s.tab}&spot=${s.t}` : `#/ch/${s.ch}?spot=${s.t}`}">
+          <div class="where">${s.pol ? `<span class="srcbadge">Policy</span> ${s.pol} · ${esc(DATA.polByNum[s.pol].title)}` : `${chLab(s.ch)} · ${esc(DATA.byNum[s.ch].title)}`} · ${new Date(s.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</div>
+          ${s.title && s.title !== s.snip ? `<h4>${esc(s.title)}</h4><p>${esc(s.snip)}</p>` : `<h4>${esc(s.snip)}</h4>`}
+        </a><button class="icon-x" data-rmspot="${s.t}" aria-label="Remove bookmark: ${esc(s.title || s.snip)}">✕</button></div>`).join("") : `<div class="empty">No bookmarks yet.</div>`}
+      ${qList.length ? `<div class="section-label">Bookmarked questions</div>
+        <div class="row" style="margin-bottom:10px"><button class="btn" id="quizBm">Quiz me on ${qList.length === 1 ? "this question" : "these " + qList.length}</button></div>
+        ${qList.map((q, i) => `<div class="saved-row"><details class="result"><summary>${esc(q.q)}</summary><p><b>${esc(q.a[q.c])}</b></p>${q.why ? `<p>${esc(q.why)}</p>` : ""}</details>
+          <button class="icon-x" data-rmq="${i}" aria-label="Remove question: ${esc(q.q)}">✕</button></div>`).join("")}` : ""}
+      <div class="section-label">★ Sections and policies</div>
       ${list.length ? list.map((b) => b.pol ? `
         <a class="result" href="#/p/${b.pol}">
           <div class="where"><span class="srcbadge">Policy</span> ${esc(DATA.polByNum[b.pol].pchName)}</div>
@@ -686,6 +771,9 @@
         <span>${missed.length} missed question${missed.length === 1 ? "" : "s"} to review</span>
         <a class="btn small" href="#/quiz">Open quiz</a>
       </div></div>`;
+    $$("[data-rmspot]").forEach((b) => (b.onclick = () => { store.set("spots", spots().filter((s) => s.t !== +b.dataset.rmspot)); toast("Bookmark removed"); renderSaved(); }));
+    $$("[data-rmq]").forEach((b) => (b.onclick = () => { store.set("qbm", qbm().filter((t) => t !== qList[+b.dataset.rmq].q)); toast("Bookmark removed"); renderSaved(); }));
+    if ($("#quizBm")) $("#quizBm").onclick = () => runQuiz(shuffle(qList), () => renderSaved(), "Back to Saved");
   }
 
   // ---------- quiz ----------
@@ -742,7 +830,8 @@
     };
     $("#qMissed").onclick = () => runQuiz(shuffle(DATA.quiz.filter((q) => missed.includes(q.q))));
   }
-  function runQuiz(qs, onDone) {
+  function runQuiz(qs, onDone, doneLabel = "Back to policy") {
+    setReading(null);
     let i = 0, right = 0;
     const wrongList = [];
     const show = () => {
@@ -758,7 +847,10 @@
           <div id="opts">${order.map((o) => `<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div>
           <div id="after"></div>
         </div>
-        <div class="row"><button class="btn small" id="endQ">End quiz</button></div>`;
+        <div class="row"><button class="btn small" id="endQ">End quiz</button><button class="btn small" id="qMark"></button></div>`;
+      const paintQ = () => { const on = qbm().includes(q.q); $("#qMark").textContent = on ? "✓ Question bookmarked" : "Bookmark question"; $("#qMark").setAttribute("aria-pressed", on); $("#qMark").classList.toggle("accent", on); };
+      $("#qMark").onclick = () => { const on = qbm().includes(q.q); store.set("qbm", on ? qbm().filter((t) => t !== q.q) : [q.q, ...qbm()]); toast(on ? "Bookmark removed" : "Bookmarked. Find it under Saved"); paintQ(); };
+      paintQ();
       $("#endQ").onclick = () => (onDone ? onDone() : renderQuizSetup());
       $$(".opt").forEach((b) => (b.onclick = () => {
         const k = +b.dataset.k, ok = k === q.c;
@@ -780,7 +872,7 @@
           <p class="muted" style="margin:0">Your score</p>
           <div class="score">${pct}%</div>
           <p style="margin:0 0 12px">${right} of ${qs.length} correct</p>
-          <div class="row"><button class="btn primary" id="again" style="flex:1">${onDone ? "Back to policy" : "New quiz"}</button></div>
+          <div class="row"><button class="btn primary" id="again" style="flex:1">${onDone ? doneLabel : "New quiz"}</button></div>
         </div>
         ${wrongList.length ? `<div class="section-label">Review</div>` + wrongList.map((q) => `
           <div class="panel">${q.pol ? `<a class="qtag" href="#/p/${q.pol}">Policy ${q.pol}</a>` : `<a class="qtag" href="#/ch/${q.ch}">${chLab(q.ch)}</a>`}

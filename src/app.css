@@ -278,3 +278,26 @@ body.has-player .totop { bottom: 120px; }
 .plabel:first-child { margin-top: 0; }
 .bmbtn.on { color: #e0a800; }
 @media (max-width: 420px) { .tabbar a { font-size: .66rem; } .home-links { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- bookmarks ---------- */
+.spotbtn { position: fixed; right: 16px; bottom: 78px; width: 48px; height: 48px; margin-right: -2px; border-radius: 50%; border: 2px solid var(--brand); background: var(--surface); color: var(--link); box-shadow: 0 2px 8px rgba(0,0,0,.22); cursor: pointer; display: grid; place-items: center; z-index: 16; }
+.spotbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.spotbtn.on { background: var(--accent); border-color: var(--accent); color: #17202b; }
+.spotbtn.on svg { fill: currentColor; }
+body.has-player .spotbtn { bottom: 174px; }
+@media (max-width: 760px) {
+  .spotbtn { bottom: calc(130px + env(safe-area-inset-bottom)); }
+  body.has-player .spotbtn { bottom: calc(244px + env(safe-area-inset-bottom)); }
+  .tabbar { grid-template-columns: repeat(7, 1fr); }
+}
+.content .spot { box-shadow: inset 4px 0 0 var(--accent); background-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+.content h2.spot { background-color: var(--brand); box-shadow: inset 6px 0 0 #ffd34d; }
+.content p.spot, .content h3.spot, .content h4.spot, .content li.spot { margin-left: -10px; padding-left: 10px; }
+.content .flash { animation: flash 1.6s ease-out; }
+.saved-row { display: flex; gap: 6px; align-items: flex-start; }
+.saved-row .result { flex: 1; min-width: 0; }
+.saved-row summary { cursor: pointer; font-weight: 600; }
+.saved-row details p { margin-top: 8px; }
+.icon-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
+.icon-x:hover { background: var(--surface-2); color: var(--text); }
+@media print { .spotbtn { display: none !important; } }
