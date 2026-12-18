@@ -92,6 +92,16 @@
     DATA.policies = DATA.policies || []; DATA.pmPdfs = DATA.pmPdfs || [];
     DATA.polByNum = Object.fromEntries(DATA.policies.map((p) => [p.num, p]));
     DATA.pchs = [...new Map(DATA.policies.map((p) => [p.pch, p.pchName])).entries()].sort((a, b) => a[0] - b[0]);
+    // every playable episode: Sourcebook chapters, then the POBR and Policy Manual episodes (which can also be watched)
+    DATA.episodes = DATA.episodes || [];
+    DATA.epById = Object.fromEntries(DATA.episodes.map((e) => [e.id, e]));
+    DATA.epByPol = {};
+    DATA.episodes.forEach((e) => Object.entries(e.marks || {}).forEach(([n, t]) => (DATA.epByPol[n] = { e, t })));
+    DATA.tracks = [
+      ...(DATA.media || []).map((m) => ({ key: String(m.ch), group: "sb", label: `Ch. ${m.ch} · ${DATA.byNum[m.ch]?.title || ""}`, href: "#/ch/" + m.ch, album: "Legal Sourcebook", audio: m.audio, duration: m.duration })),
+      ...DATA.episodes.map((e) => ({ key: e.id, group: e.group, label: e.title, href: "#/watch/" + e.id, album: e.group === "pm" ? "IPD Policy Manual" : "Peace Officers' Bill of Rights", audio: e.audio, duration: e.duration, ep: e })),
+    ];
+    DATA.trackByKey = Object.fromEntries(DATA.tracks.map((t) => [t.key, t]));
     window.addEventListener("hashchange", route);
     route();
   }
@@ -202,36 +212,41 @@
   function setPlayIcon() { $("#plPlay").textContent = audio.paused ? "▶" : "❚❚"; $("#plPlay").setAttribute("aria-label", audio.paused ? "Play" : "Pause"); refreshRows(); }
   function refreshRows() {
     $$("[data-play]").forEach((b) => {
-      const on = +b.dataset.play === curCh;
-      b.textContent = on && !audio.paused ? "❚❚" : loadingCh === +b.dataset.play ? "…" : "▶";
+      const on = b.dataset.play === curCh;
+      b.textContent = on && !audio.paused ? "❚❚" : loadingCh === b.dataset.play ? "…" : "▶";
       b.closest(".media-row")?.classList.toggle("playing", on);
     });
   }
-  async function playChapter(ch) {
-    const m = DATA.mediaByCh[ch];
-    if (!m) return;
-    if (curCh === ch && audio.src && !audio.src.startsWith("data:")) { audio.paused ? audio.play() : audio.pause(); return; }
+  async function playTrack(key, at) {
+    key = String(key);
+    const tr = DATA.trackByKey[key];
+    if (!tr) return;
+    if (curCh === key && audio.src && !audio.src.startsWith("data:")) {
+      if (at != null) { audio.currentTime = at; audio.play().catch(() => {}); } else audio.paused ? audio.play() : audio.pause();
+      return;
+    }
     savePos();
     // unlock audio on iOS while still inside the tap
     audio.src = SILENT; audio.play().catch(() => {});
-    loadingCh = ch; curCh = ch; showPlayer(); refreshRows();
-    $("#plTitle").textContent = `Ch. ${ch} · ${DATA.byNum[ch]?.title || ""} — loading…`;
+    loadingCh = key; curCh = key; showPlayer(); refreshRows();
+    $("#plTitle").textContent = tr.label + " — loading…";
     try {
-      const url = await getMedia(m.audio, "audio/mpeg");
-      if (curCh !== ch) return;
+      const url = await getMedia(tr.audio, "audio/mpeg");
+      if (curCh !== key) return;
       audio.src = url;
       audio.playbackRate = store.get("speed", 1);
-      const start = positions()[ch] || 0;
+      const start = at != null ? at : positions()[key] || 0;
       audio.addEventListener("loadedmetadata", () => { if (start) audio.currentTime = start; }, { once: true });
       await audio.play().catch(() => {});
-      $("#plTitle").textContent = `Ch. ${ch} · ${DATA.byNum[ch]?.title || ""}`;
-      $("#plTitle").href = "#/ch/" + ch;
+      $("#plTitle").textContent = tr.label;
+      $("#plTitle").href = tr.href;
       if ("mediaSession" in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: `Ch. ${ch} · ${DATA.byNum[ch]?.title || ""}`, artist: "Sergeant's Study Hour", album: "Legal Sourcebook" });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: tr.label, artist: "Sergeant's Study Hour", album: tr.album });
       }
     } catch { toast("Couldn't load the audio."); closePlayer(); }
-    finally { loadingCh = null; refreshRows(); }
+    finally { loadingCh = null; refreshRows(); watchHook?.(); }
   }
+  const playChapter = (ch) => playTrack(ch);
   function showPlayer() { $("#player").hidden = false; document.body.classList.add("has-player"); }
   function closePlayer() { savePos(); audio.pause(); audio.removeAttribute("src"); audio.load(); curCh = null; $("#player").hidden = true; document.body.classList.remove("has-player"); refreshRows(); }
   $("#plPlay").onclick = () => (audio.paused ? audio.play() : audio.pause());
@@ -248,16 +263,22 @@
   let lastSave = 0;
   audio.ontimeupdate = () => {
     if (audio.src.startsWith("data:")) return;
+    watchHook?.();
     if (!seeking && audio.duration) seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
     $("#plCur").textContent = fmtTime(audio.currentTime);
     $("#plDur").textContent = fmtTime(audio.duration);
     if (Date.now() - lastSave > 5000) { lastSave = Date.now(); savePos(); }
   };
-  audio.onplay = audio.onpause = () => { if (!audio.src.startsWith("data:")) { setPlayIcon(); savePos(); } };
+  audio.onplay = audio.onpause = () => { if (!audio.src.startsWith("data:")) { setPlayIcon(); savePos(); watchHook?.(); } };
+  audio.addEventListener("seeked", () => watchHook?.());
   audio.onended = () => {
     savePos(); setPlayIcon();
-    const chs = (DATA.media || []).map((m) => m.ch), i = chs.indexOf(curCh);
-    if (store.get("autoNext", true) && i >= 0 && i + 1 < chs.length) { toast("Next: Chapter " + chs[i + 1]); playChapter(chs[i + 1]); }
+    const cur = DATA.trackByKey[curCh], list = DATA.tracks.filter((t) => cur && t.group === cur.group), i = list.indexOf(cur);
+    if (store.get("autoNext", true) && i >= 0 && i + 1 < list.length) {
+      const nx = list[i + 1]; toast("Next: " + nx.label);
+      playTrack(nx.key, 0);
+      if (location.hash === "#watch-" + cur.key) go("#/watch/" + nx.key);
+    }
   };
   if ("mediaSession" in navigator) {
     navigator.mediaSession.setActionHandler("play", () => audio.play());
@@ -271,24 +292,139 @@
   function renderAudio() {
     window.onscroll = null;
     const pos = positions();
-    const total = (DATA.media || []).reduce((a, m) => a + m.duration, 0);
+    const total = DATA.tracks.reduce((a, t) => a + t.duration, 0);
+    const row = (t) => {
+      const p = pos[t.key] || 0;
+      return `<div class="media-row">
+        <button class="play-btn" data-play="${t.key}" aria-label="Play ${esc(t.label)}">▶</button>
+        <div class="info"><a href="${t.href}">${esc(t.ep ? t.ep.short : t.label)}</a>
+          <small>${fmtMin(t.duration)}${t.ep && t.group === "pm" ? ` · policies ${esc(t.ep.range)}` : ""}${p ? ` · ${fmtTime(p)} listened` : ""}</small>
+          ${p ? `<div class="prog"><i style="width:${Math.min(100, (p / t.duration) * 100)}%"></i></div>` : ""}</div>
+        ${t.ep ? `<div class="acts"><button class="btn small" data-watch="${t.key}">Watch</button></div>` : ""}
+      </div>`;
+    };
+    const sect = (g, label, note) => {
+      const list = DATA.tracks.filter((t) => t.group === g);
+      if (!list.length) return "";
+      const mins = list.reduce((a, t) => a + t.duration, 0);
+      return `<div class="section-label">${label} · ${list.length === 1 ? fmtMin(mins) : `${list.length} episodes · ${Math.floor(mins / 3600) ? Math.floor(mins / 3600) + " hr " : ""}${Math.round((mins % 3600) / 60)} min`}</div>
+        ${note ? `<p class="hint" style="margin:0 0 10px">${note}</p>` : ""}${list.map(row).join("")}`;
+    };
     view.innerHTML = `
-      <h1 class="page-title">Audio Guides</h1>
-      <p class="page-sub">Sergeant's Study Hour · ${DATA.media.length} episodes · ${Math.floor(total / 3600)} hr ${Math.round((total % 3600) / 60)} min. Picks up where you left off, and plays the next chapter automatically.</p>
+      <h1 class="page-title">Audio & Watch</h1>
+      <p class="page-sub">Sergeant's Study Hour · ${DATA.tracks.length} episodes · ${Math.floor(total / 3600)} hr ${Math.round((total % 3600) / 60)} min. Picks up where you left off, keeps playing when your screen locks, and works with your car's controls.</p>
       <div class="panel" style="padding:12px 14px"><label class="row" style="justify-content:space-between;cursor:pointer">
-        <span>Auto-play next chapter</span><input type="checkbox" id="autoNext" ${store.get("autoNext", true) ? "checked" : ""}></label></div>
-      ${DATA.media.map((m) => {
-        const p = pos[m.ch] || 0;
-        return `<div class="media-row">
-          <button class="play-btn" data-play="${m.ch}" aria-label="Play chapter ${m.ch}">▶</button>
-          <div class="info"><a href="#/ch/${m.ch}">Ch. ${m.ch} · ${esc(DATA.byNum[m.ch]?.title || "")}</a>
-            <small>${fmtMin(m.duration)}${p ? ` · ${fmtTime(p)} listened` : ""}</small>
-            ${p ? `<div class="prog"><i style="width:${Math.min(100, (p / m.duration) * 100)}%"></i></div>` : ""}</div>
-        </div>`;
-      }).join("")}`;
+        <span>Auto-play the next episode</span><input type="checkbox" id="autoNext" ${store.get("autoNext", true) ? "checked" : ""}></label></div>
+      ${sect("pobr", "Peace Officers' Bill of Rights", "")}
+      ${sect("pm", "IPD Policy Manual", "Every policy's key points, read in manual order. Tap Watch to see the slides.")}
+      ${sect("sb", "Legal Sourcebook", "")}`;
     $("#autoNext").onchange = (e) => store.set("autoNext", e.target.checked);
-    $$("[data-play]").forEach((b) => (b.onclick = () => playChapter(+b.dataset.play)));
+    $$("[data-play]").forEach((b) => (b.onclick = () => playTrack(b.dataset.play)));
+    $$("[data-watch]").forEach((b) => (b.onclick = () => { playTrack(b.dataset.watch); go("#/watch/" + b.dataset.watch); }));
     refreshRows();
+  }
+
+  // ---------- watch: slides that follow the audio ----------
+  let watchHook = null, wakeLock = null;
+  function renderWatch(id, params) {
+    const e = DATA.epById[id], list = DATA.tracks.filter((t) => t.group === e.group), k = list.findIndex((t) => t.key === id);
+    const prev = list[k - 1], next = list[k + 1];
+    document.body.classList.add("watching");
+    view.innerHTML = `
+      <div class="reader-head">
+        <a class="crumb" href="#/audio">← Audio & Watch</a>
+        <div class="reader-tools">${document.fullscreenEnabled ? `<button class="btn small" id="wFull" aria-label="Full screen">⛶ Full screen</button>` : ""}</div>
+      </div>
+      <div class="watch" id="watch">
+        <div class="stage" id="stage" aria-live="off"></div>
+        <div class="wbar"><input type="range" id="wSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="wTime"></span></div>
+        <div class="wctl">
+          <button class="pl-btn" id="wPrev" aria-label="Previous point"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button class="pl-btn" id="wBack" aria-label="Back 15 seconds">↺15</button>
+          <button class="pl-btn pl-main" id="wPlay" aria-label="Play">▶</button>
+          <button class="pl-btn" id="wFwd" aria-label="Forward 30 seconds">30↻</button>
+          <button class="pl-btn" id="wNext" aria-label="Next point"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          <button class="pl-btn pl-speed" id="wSpeed" aria-label="Playback speed"></button>
+        </div>
+      </div>
+      <h1 class="page-title">${esc(e.title)}</h1>
+      <p class="page-sub">${fmtMin(e.duration)} · Tap a point on the slide to jump to it. When your screen locks it keeps playing as audio.</p>
+      ${e.group === "pm" ? `<div class="section-label">Policies in this episode</div>
+        <div class="wpols">${e.pols.map((n) => `<button class="chip" data-at="${e.marks[n]}"><b>${n}</b> ${esc(DATA.polByNum[n]?.title || "")}</button>`).join("")}</div>`
+        : `<div class="row"><a class="btn" href="#/ch/${POBR}">Read the POBR guide</a></div>`}
+      <div class="pager">
+        ${prev ? `<a href="#/watch/${prev.key}"><small>← Previous episode</small>${esc(prev.ep.short)}</a>` : "<span></span>"}
+        ${next ? `<a class="next" href="#/watch/${next.key}"><small>Next episode →</small>${esc(next.ep.short)}</a>` : "<span></span>"}
+      </div>`;
+    const stage = $("#stage"), cues = e.cues;
+    const live = () => curCh === id && audio.src && !audio.src.startsWith("data:") && audio.duration;
+    let idle = params.has("t") ? +params.get("t") : positions()[id] || 0;
+    const now = () => (live() ? audio.currentTime : idle);
+    const cueAt = (t) => { let lo = 0, hi = cues.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cues[m][0] <= t + 0.05) lo = m; else hi = m - 1; } return lo; };
+    const jump = (t) => { t = Math.max(0, Math.min(t, e.duration - 1)); if (live()) { audio.currentTime = t; if (audio.paused) audio.play().catch(() => {}); } else { idle = t; playTrack(id, t); } paint(); };
+    let wb = -1, wc = -2;
+    // the slide text is our own study-guide content from the (encrypted) payload
+    const drawBlock = (b) => {
+      stage.innerHTML = b.kind === "title"
+        ? `<div class="st-title"><div class="eyebrow">Sergeant's Study Hour · ${esc(b.top)}</div><h2>${esc(b.h)}</h2><div class="rule"></div><p>${esc(b.sub || "")}</p></div>`
+        : `<div class="st-top"><b>Sergeant's Study Hour</b> · ${esc(b.top)}</div>
+           <div class="st-head">${b.num ? `<span class="st-num">${esc(b.num)}</span>` : ""}<h2>${esc(b.h)}</h2></div>
+           <div class="st-card"><div class="st-win"><ul class="st-items">${b.items.map((it, i) => `<li data-i="${i}">${it}</li>`).join("")}</ul>
+           <div class="fade t"></div><div class="fade b"></div></div></div>`;
+      $$(".st-items > li", stage).forEach((li) => (li.onclick = () => {
+        const i = +li.dataset.i, c = cues.find((x) => x[1] === wb && x[2] === i);
+        if (c) jump(c[0]);
+      }));
+    };
+    const layout = (cur) => {
+      const win = $(".st-win", stage);
+      if (!win) return;
+      const ul = $(".st-items", stage), items = [...ul.children], H = win.clientHeight, W = stage.clientWidth;
+      items.forEach((li, i) => (li.className = i === cur ? "cur" : i < cur ? "done" : ""));
+      const big = Math.max(18, Math.min(34, W / 30)), norm = Math.max(16, Math.min(26, W / 44));
+      let fs = big;
+      const set = () => ul.style.setProperty("--fs", fs + "px"), el = items[cur], fits = () => !el || el.offsetHeight <= H - 8;
+      set();
+      while (fs > norm && ul.offsetHeight > H) { fs -= 1; set(); }
+      while (fs > 12 && !fits()) { fs -= 1; set(); }
+      let y = 0;
+      if (ul.offsetHeight > H && el) {
+        y = Math.max(0, Math.min(el.offsetTop - H * 0.22, ul.offsetHeight - H));
+        if (el.offsetTop + el.offsetHeight - y > H) y = el.offsetTop - 4;
+      }
+      ul.style.transform = `translateY(${-y}px)`;
+      $(".fade.t", stage).style.display = y > 2 ? "block" : "none";
+      $(".fade.b", stage).style.display = ul.offsetHeight - y > H + 2 ? "block" : "none";
+    };
+    const paint = () => {
+      if (!document.body.contains(stage)) return;
+      const t = now(), [, bi, cur] = cues[cueAt(t)];
+      if (bi !== wb) { drawBlock(e.blocks[bi]); wb = bi; wc = -2; }
+      if (cur !== wc) { wc = cur; layout(cur); }
+      const playing = live() && !audio.paused;
+      $("#wPlay").textContent = playing ? "❚❚" : loadingCh === id ? "…" : "▶";
+      $("#wPlay").setAttribute("aria-label", playing ? "Pause" : "Play");
+      $("#wTime").textContent = fmtTime(t) + " / " + fmtTime(e.duration);
+      if (!wSeeking) $("#wSeek").value = Math.round((t / e.duration) * 1000);
+      $("#wSpeed").textContent = store.get("speed", 1) + "×";
+      if (playing && !wakeLock && "wakeLock" in navigator) navigator.wakeLock.request("screen").then((l) => (wakeLock = l)).catch(() => {});
+      if (!playing && wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    };
+    let wSeeking = false;
+    watchHook = paint;
+    new ResizeObserver(() => { wc = -2; paint(); }).observe(stage);
+    $("#wPlay").onclick = () => (live() ? (audio.paused ? audio.play() : audio.pause()) : playTrack(id, idle));
+    $("#wBack").onclick = () => jump(now() - 15);
+    $("#wFwd").onclick = () => jump(now() + 30);
+    $("#wPrev").onclick = () => { const i = cueAt(now()); jump(now() - cues[i][0] > 2 || !i ? cues[i][0] : cues[i - 1][0]); };
+    $("#wNext").onclick = () => { const i = cueAt(now()); if (i + 1 < cues.length) jump(cues[i + 1][0]); };
+    $("#wSpeed").onclick = () => $("#plSpeed").click();
+    $("#wSeek").oninput = () => { wSeeking = true; $("#wTime").textContent = fmtTime((($("#wSeek").value / 1000) * e.duration)) + " / " + fmtTime(e.duration); };
+    $("#wSeek").onchange = () => { wSeeking = false; jump(($("#wSeek").value / 1000) * e.duration); };
+    $$("[data-at]").forEach((c) => (c.onclick = () => { jump(+c.dataset.at); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    if ($("#wFull")) $("#wFull").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $("#watch").requestFullscreen().catch(() => {}));
+    paint();
+    window.onscroll = null;
   }
 
   // ---------- PDF page ----------
@@ -345,6 +481,7 @@
     if (p[0] === "ch") return DATA.byNum[p[1]]?.slug || "ch-" + p[1];
     if (p[0] === "p") return "p-" + p[1];
     if (p[0] === "guides") return "pdfs";
+    if (p[0] === "watch") return "watch-" + p[1];
     return p[0] || "";
   };
   function go(h) {
@@ -361,9 +498,9 @@
   function parseHash() {
     const name = location.hash.replace(/^#/, "");
     if (name.startsWith("/")) { const [path, qs] = name.split("?"); return { parts: path.split("/").filter(Boolean), params: new URLSearchParams(qs || "") }; }
-    const m = name.match(/^ch-(\d+)$/), pm = name.match(/^p-(\d+)$/);
+    const m = name.match(/^ch-(\d+)$/), pm = name.match(/^p-(\d+)$/), wm = name.match(/^watch-([a-z0-9]+)$/);
     const own = DATA.chapters.find((c) => c.slug && c.slug === name);
-    const parts = own ? ["ch", String(own.n)] : m ? ["ch", m[1]] : pm ? ["p", pm[1]] : name === "pdfs" ? ["guides"] : name ? [name] : [];
+    const parts = own ? ["ch", String(own.n)] : m ? ["ch", m[1]] : pm ? ["p", pm[1]] : wm ? ["watch", wm[1]] : name === "pdfs" ? ["guides"] : name ? [name] : [];
     const params = pending; pending = new URLSearchParams();
     return { parts, params };
   }
@@ -372,6 +509,8 @@
     if (!DATA) return;
     const { parts, params } = parseHash();
     setReading(null);
+    watchHook = null; document.body.classList.remove("watching");
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
     window.scrollTo(0, 0);
     const [a, b] = parts;
     if (a === "ch" && DATA.byNum[b]) { setTab("home"); renderChapter(+b, params); }
@@ -380,6 +519,7 @@
     else if (a === "search") { setTab("search"); renderSearch(params.has("q") ? params.get("q") : lastQ, params.has("q") ? (params.get("ch") === "pm" ? "pm" : +params.get("ch") || 0) : lastQCh); }
     else if (a === "quiz") { setTab("quiz"); renderQuizSetup(); }
     else if (a === "audio") { setTab("audio"); renderAudio(); }
+    else if (a === "watch" && DATA.epById[b]) { setTab("audio"); renderWatch(b, params); }
     else if (a === "guides") { setTab("guides"); renderGuides(); }
     else if (a === "saved") { setTab("saved"); renderSaved(); }
     else { setTab("home"); renderHome(); }
@@ -399,7 +539,7 @@
       <div class="chips">${examples.map((x) => `<button class="chip" data-q="${esc(x)}">${esc(x.replace(/"/g, ""))}</button>`).join("")}</div>
       <div class="home-links">
         ${DATA.policies.length ? `<a href="#/policy"><span>§</span>Policy<small>${DATA.policies.length} policies</small></a>` : ""}
-        <a href="#/audio"><span>♫</span>Audio<small>${(DATA.media || []).length} episodes</small></a>
+        <a href="#/audio"><span>♫</span>Audio<small>${DATA.tracks.length} episodes</small></a>
         <a href="#/guides"><span>⎙</span>PDFs<small>printable</small></a>
         <a href="#/saved"><span>★</span>Saved<small>${savedCount()} item${savedCount() === 1 ? "" : "s"}</small></a>
       </div>
@@ -545,6 +685,10 @@
         <button class="btn accent" id="chListen">▶ Listen · ${fmtMin(DATA.mediaByCh[n].duration)}</button>
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(DATA.mediaByCh[n].pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</a>` : `<button class="btn accent" id="chPdf">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</button>`}
       </div>` : ""}
+      ${c.slug && DATA.epById[c.slug] ? `<div class="chapter-media">
+        <button class="btn accent" id="gListen">▶ Listen · ${fmtMin(DATA.epById[c.slug].duration)}</button>
+        <button class="btn accent" id="gWatch">▣ Watch</button>
+      </div>` : ""}
       ${c.pdf ? `<div class="chapter-media">
         <button class="btn accent" id="chQuiz">✓ Quiz · ${DATA.quiz.filter((x) => x.ch === n).length} questions</button>
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(c.pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${c.pages} pg</a>` : `<button class="btn accent" id="guidePdf">⎙ PDF · ${c.pages} pg</button>`}
@@ -572,6 +716,7 @@
       if (!PLAIN) $("#chPdf").onclick = () => openPdf(DATA.mediaByCh[n]);
     }
     if ($("#guidePdf")) $("#guidePdf").onclick = () => openPdf(c);
+    if ($("#gListen")) { $("#gListen").onclick = () => playTrack(c.slug); $("#gWatch").onclick = () => { playTrack(c.slug); go("#/watch/" + c.slug); }; }
     if ($("#chQuiz")) $("#chQuiz").onclick = () => { store.set("quizSrc", "pobr"); go("#/quiz"); };
     const content = $("#content");
     // bookmark buttons on headings
@@ -700,6 +845,10 @@
       </div>
       <div class="where muted">Policy Manual · Ch. ${p.pch} · ${esc(p.pchName)}</div>
       <h1 class="page-title">${p.num} · ${esc(p.title)}</h1>
+      ${DATA.epByPol[num] ? `<div class="chapter-media">
+        <button class="btn accent" id="pListen">▶ Listen</button>
+        <button class="btn accent" id="pWatch">▣ Watch</button>
+      </div>` : ""}
       <div class="tabs" role="tablist">
         <button role="tab" class="tab ${tab === "key" ? "on" : ""}" data-t="key">Key Points</button>
         <button role="tab" class="tab ${tab === "detail" ? "on" : ""}" data-t="detail">Detailed</button>
@@ -722,6 +871,11 @@
     $$(".tab[data-t]").forEach((b) => (b.onclick = () => { tab = b.dataset.t; store.set("polTab", tab); draw(); }));
     draw();
     if (+params.get("spot")) requestAnimationFrame(() => goToSpot(+params.get("spot")));
+    if (DATA.epByPol[num]) {
+      const { e, t } = DATA.epByPol[num];
+      $("#pListen").onclick = () => { playTrack(e.id, t); toast("Playing from Policy " + num); };
+      $("#pWatch").onclick = () => { playTrack(e.id, t); go(`#/watch/${e.id}?t=${t}`); };
+    }
     if (qs.length) $("#pQuizBtn").onclick = () => runQuiz(shuffle(qs), () => go("#/p/" + num));
     $("#pBm").onclick = () => {
       let list = store.get("bm", []);

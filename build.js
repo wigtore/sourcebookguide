@@ -116,11 +116,15 @@ const pmPdfs = fs.existsSync(pmDir) ? fs.readdirSync(pmDir).filter((f) => f.ends
   return { pdf: f, title: /Key_Points/.test(f) ? "Key Points" : "Detailed Study Guide (with practice questions)", pages };
 }) : [];
 
+// ---------- listen & watch episodes (POBR, Policy Manual) ----------
+const epPath = path.join(ROOT, "content", "episodes.json");
+const episodes = fs.existsSync(epPath) ? JSON.parse(fs.readFileSync(epPath, "utf8")) : [];
+
 // ---------- media manifest ----------
 const mediaPath = path.join(ROOT, "content", "media.json");
 const media = fs.existsSync(mediaPath) ? JSON.parse(fs.readFileSync(mediaPath, "utf8")) : [];
 
-const payload = JSON.stringify({ built: new Date().toISOString(), chapters, sections, quiz, media, policies, pmPdfs });
+const payload = JSON.stringify({ built: new Date().toISOString(), chapters, sections, quiz, media, policies, pmPdfs, episodes });
 
 if (PLAIN_DIR) {
   fs.rmSync(PLAIN_DIR, { recursive: true, force: true });
@@ -133,6 +137,7 @@ if (PLAIN_DIR) {
   }
   for (const item of guides) fs.copyFileSync(path.join(ROOT, "media", "pdf", item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
   for (const item of pmPdfs) fs.copyFileSync(path.join(pmDir, item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
+  for (const ep of episodes) fs.copyFileSync(path.join(ROOT, "media", "audio", ep.audio), path.join(PLAIN_DIR, "audio", ep.audio));
   for (const f of fs.readdirSync(path.join(ROOT, "src"))) fs.copyFileSync(path.join(ROOT, "src", f), path.join(PLAIN_DIR, f));
   console.log(`Plain build: ${chapters.length} chapters, ${quiz.length} questions, ${media.length * 2} media files -> ${PLAIN_DIR}`);
   process.exit(0);
@@ -160,7 +165,7 @@ fs.writeFileSync(
 // each file -> public/m/<name>.enc  =  12-byte IV + AES-GCM ciphertext (+tag)
 fs.mkdirSync(path.join(OUT, "m"), { recursive: true });
 let mediaCount = 0, mediaBytes = 0;
-for (const item of [...media, ...guides]) {
+for (const item of [...media, ...guides, ...episodes.map((e) => ({ audio: e.audio }))]) {
   for (const [dir, name] of [["pdf", item.pdf], ["audio", item.audio]]) {
     if (!name) continue;
     const src = path.join(ROOT, "media", dir, name);
