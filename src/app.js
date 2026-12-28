@@ -206,7 +206,7 @@
     const run = (needAll) => {
       const out = [];
       for (const s of DATA.sections) {
-        if (chFilter === "pm" ? !s.pol : chFilter === "sb" ? !!s.pol || !!DATA.byNum[s.ch]?.label : chFilter && s.ch !== chFilter) continue;
+        if (chFilter === "pm" ? !s.pol && !DATA.byNum[s.ch]?.pm : chFilter === "sb" ? !!s.pol || !!DATA.byNum[s.ch]?.label : chFilter && s.ch !== chFilter) continue;
         let score = 0, hits = 0;
         for (const t of terms) {
           const c = count(s.lc, t);
@@ -523,7 +523,7 @@
       ${DATA.pmPdfs.length ? `<div class="section-label">IPD Policy Manual 2026</div>` + DATA.pmPdfs.map((m, i) => `
         <div class="media-row">
           <span class="num">§</span>
-          <div class="info"><a href="#/policy">${esc(m.title)}</a><small>${m.pages} pages · ${DATA.policies.length} policies</small></div>
+          <div class="info"><a href="${m.guide ? "#/ch/" + DATA.chapters.find((c) => c.slug === m.slug).n : "#/policy"}">${esc(m.title)}</a><small>${m.pages} pages · ${m.guide ? "every chapter, one page" : DATA.policies.length + " policies"}</small></div>
           <div class="acts">
             ${PLAIN ? `<a class="btn small" href="${mediaPath(m.pdf, "application/pdf")}" target="_blank" rel="noopener">Open PDF</a>` : `
             <button class="btn small" data-popen="${i}">Open</button>
@@ -600,7 +600,7 @@
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
     window.scrollTo(0, 0);
     const [a, b] = parts;
-    if (a === "ch" && DATA.byNum[b]) { setTab("home"); renderChapter(+b, params); }
+    if (a === "ch" && DATA.byNum[b]) { setTab(DATA.byNum[b].pm ? "policy" : "home"); renderChapter(+b, params); }
     else if (a === "p" && DATA.polByNum[b]) { setTab("policy"); renderPolicy(b, params); }
     else if (a === "policy") { setTab("policy"); renderPolicyList(); }
     else if (a === "search") { setTab("search"); renderSearch(params.has("q") ? params.get("q") : lastQ, params.has("q") ? (params.get("ch") === "pm" ? "pm" : +params.get("ch") || 0) : lastQCh); }
@@ -760,14 +760,14 @@
     const bms = store.get("bm", []);
     view.innerHTML = `
       <div class="reader-head">
-        <a class="crumb" href="#/">← All chapters</a>
+        <a class="crumb" href="${c.pm ? "#/policy" : "#/"}">${c.pm ? "← Policy Manual" : "← All chapters"}</a>
         <div class="reader-tools">
           <button class="btn small" id="fsDown" aria-label="Smaller text">A−</button>
           <button class="btn small" id="fsUp" aria-label="Larger text">A+</button>
           <button class="btn small" id="findBtn">Find</button>
         </div>
       </div>
-      <h1 class="page-title">${chLab(n)} · ${esc(c.title)}</h1>
+      ${c.pm ? `<h1 class="page-title">IPD Policy Manual</h1>${policyTabs("hl")}` : `<h1 class="page-title">${chLab(n)} · ${esc(c.title)}</h1>`}
       ${DATA.mediaByCh[n] ? `<div class="chapter-media">
         <button class="btn accent" id="chListen">▶ Listen · ${fmtMin(DATA.mediaByCh[n].duration)}</button>
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(DATA.mediaByCh[n].pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</a>` : `<button class="btn accent" id="chPdf">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</button>`}
@@ -777,10 +777,10 @@
         <button class="btn accent" id="gWatch">▣ Watch</button>
       </div>` : ""}
       ${c.pdf ? `<div class="chapter-media">
-        <button class="btn accent" id="chQuiz">✓ Quiz · ${DATA.quiz.filter((x) => x.ch === n).length} questions</button>
+        ${DATA.quiz.some((x) => x.ch === n) ? `<button class="btn accent" id="chQuiz">✓ Quiz · ${DATA.quiz.filter((x) => x.ch === n).length} questions</button>` : `<a class="btn accent" href="#/quiz">✓ Policy quiz</a>`}
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(c.pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${c.pages} pg</a>` : `<button class="btn accent" id="guidePdf">⎙ PDF · ${c.pages} pg</button>`}
       </div>` : ""}
-      <div class="legend"><span class="lg-ok">Green = upheld / proper</span><span class="lg-bad">Red = unlawful / mistake</span><span class="lg-ex">Yellow = illustration</span></div>
+      <div class="legend" ${c.pm ? "hidden" : ""}><span class="lg-ok">Green = upheld / proper</span><span class="lg-bad">Red = unlawful / mistake</span><span class="lg-ex">Yellow = illustration</span></div>
       <div class="findbar" id="findbar" hidden>
         <input type="search" id="findQ" placeholder="Find in this chapter…" aria-label="Find in this chapter">
         <span class="count" id="findCount"></span>
@@ -792,9 +792,9 @@
         ${c.toc.map((t) => `<li class="l${t.level}"><a href="#/ch/${n}?s=${t.id}" data-id="${t.id}">${esc(t.text)}</a></li>`).join("")}
       </ol></details>
       <article class="content" id="content">${c.html}</article>
-      <div class="pager">
-        ${prev ? `<a href="#/ch/${prev.n}"><small>← Previous</small>${chLab(prev.n)} · ${esc(prev.title)}</a>` : "<span></span>"}
-        ${next ? `<a class="next" href="#/ch/${next.n}"><small>Next →</small>${chLab(next.n)} · ${esc(next.title)}</a>` : "<span></span>"}
+      <div class="pager" ${c.pm || (next && next.pm) && !prev ? "hidden" : ""}>
+        ${prev && !c.pm ? `<a href="#/ch/${prev.n}"><small>← Previous</small>${chLab(prev.n)} · ${esc(prev.title)}</a>` : "<span></span>"}
+        ${next && !next.pm && !c.pm ? `<a class="next" href="#/ch/${next.n}"><small>Next →</small>${chLab(next.n)} · ${esc(next.title)}</a>` : "<span></span>"}
       </div>
       <button class="totop" id="totop" aria-label="Back to top">↑</button>`;
 
@@ -882,12 +882,17 @@
   }
 
   // ---------- policy manual ----------
+  const pmGuide = () => DATA.chapters.find((c) => c.pm);
+  const policyTabs = (on) => pmGuide() ? `<div class="tabs ptabs" role="tablist">
+      <a role="tab" class="tab ${on === "list" ? "on" : ""}" href="#/policy">All policies · ${DATA.policies.length}</a>
+      <a role="tab" class="tab ${on === "hl" ? "on" : ""}" href="#/ch/${pmGuide().n}">Highlights</a></div>` : "";
   function renderPolicyList() {
     window.onscroll = null;
     const bms = store.get("bm", []);
     const lastP = store.get("lastPol", null);
     view.innerHTML = `
       <h1 class="page-title">IPD Policy Manual</h1>
+      ${policyTabs("list")}
       <p class="page-sub">${DATA.policies.length} highlighted policies (2026 manual) · ${DATA.quiz.filter((q) => q.pol).length} quiz questions. Each policy has a Key Points and a Detailed tab.</p>
       <form class="searchbox" id="pSearch"><input type="search" id="pFilter" placeholder="Filter by number or title…" aria-label="Filter policies" autocomplete="off"></form>
       <div class="row" style="margin-bottom:12px">

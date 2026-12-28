@@ -115,6 +115,8 @@ const pmPdfs = fs.existsSync(pmDir) ? fs.readdirSync(pmDir).filter((f) => f.ends
   const pages = (buf.match(/\/Type\s*\/Page[^s]/g) || []).length;
   return { pdf: f, title: /Key_Points/.test(f) ? "Key Points" : "Detailed Study Guide (with practice questions)", pages };
 }) : [];
+// Policy Manual guides (e.g. Highlights) also appear with the Policy Manual PDFs; their file lives in media/pdf
+pmPdfs.splice(Math.min(1, pmPdfs.length), 0, ...guides.filter((g) => g.pm).map((g) => ({ pdf: g.pdf, title: g.title, pages: g.pages, slug: g.slug, guide: true })));
 
 // ---------- listen & watch episodes (POBR, Policy Manual) ----------
 const epPath = path.join(ROOT, "content", "episodes.json");
@@ -136,7 +138,7 @@ if (PLAIN_DIR) {
     fs.copyFileSync(path.join(ROOT, "media", "audio", item.audio), path.join(PLAIN_DIR, "audio", item.audio));
   }
   for (const item of guides) fs.copyFileSync(path.join(ROOT, "media", "pdf", item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
-  for (const item of pmPdfs) fs.copyFileSync(path.join(pmDir, item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
+  for (const item of pmPdfs) if (!item.guide) fs.copyFileSync(path.join(pmDir, item.pdf), path.join(PLAIN_DIR, "pdf", item.pdf));
   for (const ep of episodes) fs.copyFileSync(path.join(ROOT, "media", "audio", ep.audio), path.join(PLAIN_DIR, "audio", ep.audio));
   for (const f of fs.readdirSync(path.join(ROOT, "src"))) fs.copyFileSync(path.join(ROOT, "src", f), path.join(PLAIN_DIR, f));
   console.log(`Plain build: ${chapters.length} chapters, ${quiz.length} questions, ${media.length * 2} media files -> ${PLAIN_DIR}`);
@@ -178,6 +180,7 @@ for (const item of [...media, ...guides, ...episodes.map((e) => ({ audio: e.audi
   }
 }
 for (const item of pmPdfs) {
+  if (item.guide) continue;   // already encrypted with the guides
   const fiv = crypto.randomBytes(12);
   const c = crypto.createCipheriv("aes-256-gcm", key, fiv);
   const buf = Buffer.concat([fiv, c.update(fs.readFileSync(path.join(pmDir, item.pdf))), c.final(), c.getAuthTag()]);

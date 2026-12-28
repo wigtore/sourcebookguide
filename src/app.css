@@ -350,3 +350,7 @@ body.watching.has-player main { padding-bottom: 48px; }
 .sync-btn::after { content: ""; position: absolute; right: 6px; bottom: 7px; width: 8px; height: 8px; border-radius: 50%; background: #48b25a; border: 1.5px solid var(--brand); }
 .sync-btn[data-state="pending"]::after, .sync-btn[data-state="busy"]::after { background: #e0a800; }
 .sync-btn[data-state="off"]::after { background: #e0614f; }
+
+/* ---------- policy tabs (All policies / Highlights) ---------- */
+.ptabs { margin: 2px 0 12px; }
+.ptabs a.tab { text-decoration: none; }
