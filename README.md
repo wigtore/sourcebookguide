@@ -4,7 +4,7 @@ A phone-friendly study site for the CA Peace Officer Legal Sourcebook. It's buil
 
 - **Search** every chapter by keyword, statute number, or "exact phrase". You can filter by chapter, and results open at the matching section with the search terms highlighted.
 - **Read** chapters with a contents menu, find-in-chapter, adjustable text size, dark mode, and the color-coded example boxes.
-- **Save** sections with ★ so you can come back to them. The bookmark button on every chapter and policy saves your exact spot, and quiz questions can be bookmarked too. Everything is listed under **Saved**, and stays in that browser.
+- **Save** sections with ★ so you can come back to them. The bookmark button on every chapter and policy saves your exact spot, and quiz questions can be bookmarked too. Everything is listed under **Saved**, and **syncs across your devices** (see below).
 - **IPD Policy Manual (2026):** the 194 highlighted policies, each with a Key Points tab and a Detailed tab, grouped by manual chapter. You can filter by number or title, save policies with ★, and run a quiz on a single policy. Policies are included in search (use the "Policy Manual" filter to search only policies), and both Policy Manual PDFs (Key Points, plus Detailed with practice questions) are on the PDFs page.
 - **Peace Officers' Bill of Rights (POBR):** Gov. Code 3300–3313 in plain language, with examples, memory hooks, scenario drills, a quiz and a PDF.
 - **Quiz** with 892 questions: 290 from the Legal Sourcebook, 553 from the Policy Manual and 49 on POBR. Pick a source (Sourcebook, Policy Manual, POBR or all) and filter by chapter. You can also review the questions you missed.
@@ -12,6 +12,15 @@ A phone-friendly study site for the CA Peace Officer Legal Sourcebook. It's buil
 - **PDF guides:** the printable study guide for every chapter, which you can open or download.
 - Each chapter page has **Listen** and **PDF** buttons at the top.
 - The site remembers where you left off reading.
+
+## Sync across devices
+
+Saved sections, policies, reading spots, bookmarked quiz questions, missed questions, audio positions and where you left off all sync to every device you unlock with the password. The ☁ dot in the top bar shows the status: green means synced, yellow means syncing, and red means offline (changes are kept on the device and sync later).
+
+- `netlify/functions/sync.mjs` keeps one record in **Netlify Blobs**, Netlify's built-in storage. There's nothing to set up.
+- Your browser encrypts the record with your password's key **before** sending it, so Netlify only stores scrambled data. The record's ID is also derived from that key.
+- When two devices change the same thing, the newest change wins.
+- If you change `SITE_PASSWORD`, sync starts fresh. Open the site first on the device with the most saved items, and it uploads them.
 
 ## How the password works
 

@@ -1,0 +1,10 @@
+{
+  "name": "sourcebookguide",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.0.0"
+  }
+}

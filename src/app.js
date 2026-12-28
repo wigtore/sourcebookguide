@@ -8,9 +8,22 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem("sb." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("sb." + k, JSON.stringify(v)); } catch {} },
-    del(k) { try { localStorage.removeItem("sb." + k); } catch {} },
+    set(k, v, quiet) { try { localStorage.setItem("sb." + k, JSON.stringify(v)); } catch {} if (!quiet) touched(k); },
+    del(k, quiet) { try { localStorage.removeItem("sb." + k); } catch {} if (!quiet) touched(k); },
   };
+  // ---------- cross-device sync ----------
+  // Saved items and progress are encrypted with the site key and kept by a Netlify
+  // function (netlify/functions/sync.mjs). Every device unlocked with the same password
+  // shares one encrypted record; the newest change to each item wins.
+  const SYNC_KEYS = ["bm", "spots", "qbm", "missed", "pos", "last", "lastPol"];
+  const LAZY_KEYS = ["last", "pos", "lastPol"];      // change often; push less eagerly
+  let syncOn = false, syncTimer = null, syncDue = 0, syncBusy = null, syncId = null;
+  function touched(k) {
+    if (!SYNC_KEYS.includes(k)) return;
+    let u; try { u = JSON.parse(localStorage.getItem("sb.__u") || "{}"); } catch { u = {}; }
+    u[k] = Date.now(); try { localStorage.setItem("sb.__u", JSON.stringify(u)); } catch {}
+    if (syncOn) schedulePush(LAZY_KEYS.includes(k) ? 20000 : 2500);
+  }
   const b64 = { from: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), to: (u) => btoa(String.fromCharCode(...new Uint8Array(u))) };
   const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800); };
 
@@ -35,7 +48,7 @@
   // ---------- unlock ----------
   async function deriveKey(password, salt, iter) {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
   }
   async function decryptWith(key) {
     const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64.from(ENC.iv) }, key, b64.from(ENC.ct));
@@ -58,7 +71,7 @@
     const saved = store.get("key", null);
     if (saved && saved.salt === ENC.salt) {
       try {
-        const key = await crypto.subtle.importKey("raw", b64.from(saved.k), "AES-GCM", true, ["decrypt"]);
+        const key = await crypto.subtle.importKey("raw", b64.from(saved.k), "AES-GCM", true, ["encrypt", "decrypt"]);
         DATA = await decryptWith(key); KEY = key;
         return start();
       } catch { store.del("key"); }
@@ -82,10 +95,84 @@
       $("#loginErr").textContent = "Incorrect password.";
     } finally { btn.disabled = false; btn.textContent = "Unlock"; }
   };
-  $("#lockBtn").onclick = () => { closePlayer(); Object.values(blobCache).forEach((u) => URL.revokeObjectURL(u)); for (const k in blobCache) delete blobCache[k]; KEY = null; store.del("key"); DATA = null; view.innerHTML = ""; location.hash = ""; showLogin(); };
+  $("#lockBtn").onclick = async () => { if (syncOn && syncDue) await syncNow(); syncOn = false; $("#syncBtn").hidden = true; closePlayer(); Object.values(blobCache).forEach((u) => URL.revokeObjectURL(u)); for (const k in blobCache) delete blobCache[k]; KEY = null; store.del("key"); DATA = null; view.innerHTML = ""; location.hash = ""; showLogin(); };
+
+  async function initSync() {
+    if (PLAIN || !KEY) return;
+    const raw = new Uint8Array(await crypto.subtle.exportKey("raw", KEY));
+    const h = await crypto.subtle.digest("SHA-256", new Uint8Array([...new TextEncoder().encode("sgt-sync:"), ...raw]));
+    syncId = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    syncOn = true; $("#syncBtn").hidden = false;
+    await syncNow();
+    if (!initSync._bound) {
+      initSync._bound = true;
+      document.addEventListener("visibilitychange", () => { if (!syncOn) return; if (document.visibilityState === "visible") syncNow(); else if (syncDue) syncNow(true); });
+      setInterval(() => { if (syncOn && document.visibilityState === "visible") syncNow(); }, 60000);
+      $("#syncBtn").onclick = () => syncNow().then((ok) => toast(ok ? "Synced" : "Sync unavailable — saved on this device"));
+    }
+  }
+  function schedulePush(ms) {
+    const at = Date.now() + ms;
+    if (syncDue && syncDue <= at) return;
+    syncDue = at; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), ms);
+    setSyncState("pending");
+  }
+  function setSyncState(st) {
+    const b = $("#syncBtn"); if (!b) return;
+    b.dataset.state = st;
+    b.title = { ok: "Synced across your devices", pending: "Changes waiting to sync", busy: "Syncing…", off: "Offline — saved on this device; will sync later" }[st] || "";
+    b.setAttribute("aria-label", b.title);
+  }
+  const localSnap = () => { const d = {}; SYNC_KEYS.forEach((k) => (d[k] = store.get(k, null))); let u; try { u = JSON.parse(localStorage.getItem("sb.__u") || "{}"); } catch { u = {}; } return { u, d }; };
+  function mergeInto(remote) {
+    const loc = localSnap(); let changed = false; const U = { ...loc.u };
+    for (const k of SYNC_KEYS) {
+      const rv = remote.d[k], lv = loc.d[k], ru = remote.u[k] || 0, lu = loc.u[k] || 0;
+      if (rv == null && lv == null) continue;
+      let nv = lv;
+      if (!lu && lv != null && rv != null && Array.isArray(lv) && Array.isArray(rv)) {   // first sync of older local saves: keep both
+        const seen = new Set(rv.map((x) => JSON.stringify(x))); nv = rv.concat(lv.filter((x) => !seen.has(JSON.stringify(x))));
+      } else if (!lu && lv && rv && typeof lv === "object" && typeof rv === "object" && !Array.isArray(lv)) { nv = { ...lv, ...rv };
+      } else if (ru > lu) nv = rv;             // newest edit wins
+      if (JSON.stringify(nv) !== JSON.stringify(lv)) { if (nv == null) store.del(k, true); else store.set(k, nv, true); changed = true; }
+      U[k] = Math.max(ru, lu, JSON.stringify(nv) !== JSON.stringify(rv) ? Date.now() : 0);
+    }
+    try { localStorage.setItem("sb.__u", JSON.stringify(U)); } catch {}
+    return changed;
+  }
+  async function syncNow(beacon) {
+    if (!syncOn) return false;
+    if (syncBusy) return syncBusy;
+    clearTimeout(syncTimer); syncDue = 0; setSyncState("busy");
+    syncBusy = (async () => {
+      try {
+        const url = "/api/sync?id=" + syncId;
+        let changed = false;
+        if (!beacon) {
+          const r = await fetch(url, { cache: "no-store" });
+          if (!r.ok) throw new Error("get " + r.status);
+          const body = await r.json();
+          if (body && body.ct) {
+            const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64.from(body.iv) }, KEY, b64.from(body.ct));
+            changed = mergeInto(JSON.parse(new TextDecoder().decode(pt)));
+          }
+        }
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, KEY, new TextEncoder().encode(JSON.stringify(localSnap())));
+        const put = await fetch(url, { method: "PUT", keepalive: !!beacon, headers: { "content-type": "application/json" }, body: JSON.stringify({ iv: b64.to(iv), ct: b64.to(ct) }) });
+        if (!put.ok) throw new Error("put " + put.status);
+        setSyncState("ok");
+        if (changed && ["", "#", "#policy", "#saved"].includes(location.hash)) route();
+        return true;
+      } catch (e) { setSyncState("off"); return false; }
+      finally { syncBusy = null; }
+    })();
+    return syncBusy;
+  }
 
   function start() {
     $("#login").hidden = true; $("#app").hidden = false;
+    setTimeout(initSync, 0);
     DATA.byNum = Object.fromEntries(DATA.chapters.map((c) => [c.n, c]));
     DATA.mediaByCh = Object.fromEntries((DATA.media || []).map((m) => [m.ch, m]));
     DATA.sections.forEach((s) => (s.lc = (s.title + " " + s.parent + " " + s.text).toLowerCase()));
@@ -899,7 +986,7 @@
     const qList = qbm().map((t) => DATA.quiz.find((q) => q.q === t)).filter(Boolean);
     view.innerHTML = `
       <h1 class="page-title">Saved</h1>
-      <p class="page-sub">While reading, tap the bookmark button to save your exact spot, or ★ to save a whole section or policy. Saved items stay in this browser on this device.</p>
+      <p class="page-sub">While reading, tap the bookmark button to save your exact spot, or ★ to save a whole section or policy. ${syncOn ? "Saved items show up on every device you unlock with your password." : "Saved items stay in this browser on this device."}</p>
       <div class="section-label">Bookmarks</div>
       ${marksList.length ? marksList.map((s) => `
         <div class="saved-row"><a class="result" href="${s.pol ? `#/p/${s.pol}?t=${s.tab}&spot=${s.t}` : `#/ch/${s.ch}?spot=${s.t}`}">
