@@ -185,8 +185,8 @@
     DATA.epByPol = {};
     DATA.episodes.forEach((e) => Object.entries(e.marks || {}).forEach(([n, t]) => (DATA.epByPol[n] = { e, t })));
     DATA.tracks = [
-      ...(DATA.media || []).map((m) => ({ key: String(m.ch), group: "sb", label: `Ch. ${m.ch} · ${DATA.byNum[m.ch]?.title || ""}`, href: "#/ch/" + m.ch, album: "Legal Sourcebook", audio: m.audio, duration: m.duration })),
-      ...DATA.episodes.map((e) => ({ key: e.id, group: e.group, label: e.title, href: "#/watch/" + e.id, album: e.group === "pm" ? "IPD Policy Manual" : "Peace Officers' Bill of Rights", audio: e.audio, duration: e.duration, ep: e })),
+      ...(DATA.media || []).map((m) => ({ key: String(m.ch), group: "sb", label: `Ch. ${m.ch} · ${DATA.byNum[m.ch]?.title || ""}`, href: "#/ch/" + m.ch, album: "Legal Sourcebook", audio: m.audio, duration: m.duration, ep: DATA.epById[String(m.ch)] })),
+      ...DATA.episodes.filter((e) => e.group !== "sb").map((e) => ({ key: e.id, group: e.group, label: e.title, href: "#/watch/" + e.id, album: e.group === "pm" ? "IPD Policy Manual" : "Peace Officers' Bill of Rights", audio: e.audio, duration: e.duration, ep: e })),
     ];
     DATA.trackByKey = Object.fromEntries(DATA.tracks.map((t) => [t.key, t]));
     window.addEventListener("hashchange", route);
@@ -359,6 +359,8 @@
   audio.onplay = audio.onpause = () => { if (!audio.src.startsWith("data:")) { setPlayIcon(); savePos(); watchHook?.(); } };
   audio.addEventListener("seeked", () => watchHook?.());
   audio.onended = () => {
+    // the silent placeholder that unlocks iOS audio also fires "ended"; only a real episode finishing should advance
+    if (audio.src.startsWith("data:") || loadingCh || !(audio.duration > 1)) return;
     savePos(); setPlayIcon();
     const cur = DATA.trackByKey[curCh], list = DATA.tracks.filter((t) => cur && t.group === cur.group), i = list.indexOf(cur);
     if (store.get("autoNext", true) && i >= 0 && i + 1 < list.length) {
@@ -404,7 +406,7 @@
         <span>Auto-play the next episode</span><input type="checkbox" id="autoNext" ${store.get("autoNext", true) ? "checked" : ""}></label></div>
       ${sect("pobr", "Peace Officers' Bill of Rights", "")}
       ${sect("pm", "IPD Policy Manual", "Every policy's key points, read in manual order. Tap Watch to see the slides.")}
-      ${sect("sb", "Legal Sourcebook", "")}`;
+      ${sect("sb", "Legal Sourcebook", DATA.episodes.some((e) => e.group === "sb") ? "A chapter-by-chapter overview of the Sourcebook. Tap Watch to follow along with slides." : "")}`;
     $("#autoNext").onchange = (e) => store.set("autoNext", e.target.checked);
     $$("[data-play]").forEach((b) => (b.onclick = () => playTrack(b.dataset.play)));
     $$("[data-watch]").forEach((b) => (b.onclick = () => { playTrack(b.dataset.watch); go("#/watch/" + b.dataset.watch); }));
@@ -438,6 +440,9 @@
       <p class="page-sub">${fmtMin(e.duration)} · Tap a point on the slide to jump to it. When your screen locks it keeps playing as audio.</p>
       ${e.group === "pm" ? `<div class="section-label">Policies in this episode</div>
         <div class="wpols">${e.pols.map((n) => `<button class="chip" data-at="${e.marks[n]}"><b>${n}</b> ${esc(DATA.polByNum[n]?.title || "")}</button>`).join("")}</div>`
+        : e.group === "sb" ? `<div class="section-label">Topics in this episode</div>
+        <div class="wpols">${Object.entries(e.marks).map(([h, t]) => `<button class="chip" data-at="${t}">${esc(h)}</button>`).join("")}</div>
+        <div class="row" style="margin-top:12px"><a class="btn" href="#/ch/${e.id}">Read the Ch. ${e.id} guide</a></div>`
         : `<div class="row"><a class="btn" href="#/ch/${POBR}">Read the POBR guide</a></div>`}
       <div class="pager">
         ${prev ? `<a href="#/watch/${prev.key}"><small>← Previous episode</small>${esc(prev.ep.short)}</a>` : "<span></span>"}
@@ -770,6 +775,7 @@
       ${c.pm ? `<h1 class="page-title">IPD Policy Manual</h1>${policyTabs("hl")}` : `<h1 class="page-title">${chLab(n)} · ${esc(c.title)}</h1>`}
       ${DATA.mediaByCh[n] ? `<div class="chapter-media">
         <button class="btn accent" id="chListen">▶ Listen · ${fmtMin(DATA.mediaByCh[n].duration)}</button>
+        ${DATA.epById[String(n)] ? `<button class="btn accent" id="chWatch">▣ Watch</button>` : ""}
         ${PLAIN ? `<a class="btn accent" href="${mediaPath(DATA.mediaByCh[n].pdf, "application/pdf")}" target="_blank" rel="noopener">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</a>` : `<button class="btn accent" id="chPdf">⎙ PDF · ${DATA.mediaByCh[n].pages} pg</button>`}
       </div>` : ""}
       ${c.slug && DATA.epById[c.slug] ? `<div class="chapter-media">
@@ -800,6 +806,7 @@
 
     if (DATA.mediaByCh[n]) {
       $("#chListen").onclick = () => playChapter(n);
+      if ($("#chWatch")) $("#chWatch").onclick = () => { playTrack(String(n)); go("#/watch/" + n); };
       if (!PLAIN) $("#chPdf").onclick = () => openPdf(DATA.mediaByCh[n]);
     }
     if ($("#guidePdf")) $("#guidePdf").onclick = () => openPdf(c);
